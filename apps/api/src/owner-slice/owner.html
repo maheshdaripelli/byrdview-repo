@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Now — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Duty</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/owner" aria-current="page">Owner</a>
+        <a href="/owner/freebyrd">Virtual GM</a>
+        <a href="/owner/customer-service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/owner/open-work">Open work</a>
+        <a href="/owner/locations">Locations</a>
+        <a href="/owner/customer-service">Customer service</a>
+        <a href="/owner/visitor-management">Visitor management</a>
+        <a href="/owner/reports">Reports</a>
+        <a href="/owner/activity">Activity</a>
+        <a href="/owner/freebyrd">FreeByrd</a>
+        <a href="/owner/integrations">Integrations</a>
+        <a href="/owner/rules-authority">Rules and authority</a>
+        <a href="/owner/users-permissions">Users and permissions</a>
+        <a href="/owner/settings">Settings</a>
+        <a href="/owner/questions">Questions</a>
+        <a href="/owner/decisions">Decisions</a>
+        <a href="/owner/scorecard">Scorecard</a>
+        <a href="/owner/readiness">Readiness</a>
+      </nav>
+      <section id="brief" class="card" hidden></section>
+      <section
+        id="status"
+        class="status unverified"
+        aria-live="polite"
+      ></section>
+      <p class="sim" id="help-line"></p>
+      <div class="machine-cards" id="machine-cards"></div>
+      <div class="stack-cards" id="urgent"></div>
+      <section class="floor">
+        <h2>Floor</h2>
+        <div class="pills" id="machines"></div>
+        <div class="machine-names" id="machine-names"></div>
+        <p class="fine" id="name-error" role="alert"></p>
+        <p class="fine">
+          The customer sees these names. The machines are not connected.
+        </p>
+        <div id="door"></div>
+        <div id="notices"></div>
+      </section>
+      <section class="card" id="value"></section>
+      <details class="quiet" id="quiet">
+        <summary id="quiet-summary">Also on the floor</summary>
+        <div id="quiet-body"></div>
+      </details>
+    </main>
+    <script type="module" src="/duty.js"></script>
+  </body>
+</html>

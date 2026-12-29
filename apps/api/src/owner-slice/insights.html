@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Insights — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Insights</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/team">People</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+      </nav>
+      <h1>Insights</h1>
+      <p class="lede">
+        These numbers are the record. A count is not a verified outcome. No
+        money was sent. This app does not call 911.
+      </p>
+      <div class="stack-cards" id="list"></div>
+    </main>
+    <script type="module" src="/insights.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+-- synthetic nested candidate; intentionally no executable SQL or DDL

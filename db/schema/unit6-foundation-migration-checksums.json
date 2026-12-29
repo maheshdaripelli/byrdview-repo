@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U6_FOUNDATION_M401_M402_V1",
+  "excluded": ["U6 M403"],
+  "migrations": [
+    {
+      "name": "202610010401_unit6_connection_capability_credential.sql",
+      "sha256": "a7fa9139246f4d44e26d021bc77cc3fa2adbd7b5158122dfd53c1e1183246b9e"
+    },
+    {
+      "name": "202610010402_unit6_crosswalk_ingress_cursor.sql",
+      "sha256": "6d96b064c799a91ca888928726fa52a01fe54b815ba22036d039d18f3f4b1232"
+    }
+  ]
+}

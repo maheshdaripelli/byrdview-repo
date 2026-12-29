@@ -1,0 +1,14 @@
+# Interim personal-repository control approved by Founder / Design Authority.
+# GitHub enforcement: one Code Owner approval from @Connoriv plus protected PR workflow.
+# Architecture + Assurance joint acceptance remains mandatory controlled evidence outside GitHub.
+# Upgrade through a separately reviewed successor when a second verified reviewer is added.
+
+* @Connoriv
+/apps/ @Connoriv
+/packages/modules/ @Connoriv
+/db/ @Connoriv
+/infrastructure/ @Connoriv
+/.github/ @Connoriv
+/pnpm-lock.yaml @Connoriv
+/pnpm-workspace.yaml @Connoriv
+/package.json @Connoriv

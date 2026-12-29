@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Policy — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Policy</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/team">People</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <div>
+        <h1>What this store does</h1>
+        <p class="lede">
+          Every problem has one answer: set it aside, mark the machine on this
+          desk, let the virtual manager talk, or show it on Now. These answers
+          are for an alert from a machine or a camera. A customer report of a
+          wet floor, or of not getting in, still comes to Now. A customer
+          report that a machine did not start stays a customer thread. Nothing
+          here places a phone call.
+        </p>
+        <div class="legend">
+          <span>Set it aside</span>
+          <span>Mark it on this desk</span>
+          <span>Let the virtual manager talk</span>
+          <span>Show it on Now</span>
+        </div>
+      </div>
+      <section class="card" id="limits"></section>
+      <div id="list"></div>
+      <h2>Add a problem</h2>
+      <form class="stack card" id="add">
+        <label class="field"
+          >Name
+          <input name="title" type="text" required minlength="3" maxlength="80"
+        /></label>
+        <label class="field"
+          >What it means
+          <textarea
+            name="summary"
+            required
+            minlength="3"
+            maxlength="240"
+          ></textarea>
+        </label>
+        <label class="field"
+          >Where it comes from
+          <select name="source">
+            <option value="MACHINE">Machine</option>
+            <option value="POS">Wash and fold</option>
+            <option value="CAMERA">Camera</option>
+            <option value="CUSTOM">Other</option>
+          </select>
+        </label>
+        <label class="check"
+          ><input name="customerFacing" type="checkbox" /> The virtual manager
+          may talk to the customer</label
+        >
+        <label class="check" id="mark-wrap"
+          ><input name="markUnavailable" type="checkbox" /> The store may mark a
+          machine unavailable</label
+        >
+        <button class="primary" type="submit">Add to this store</button>
+        <p role="alert" id="add-error"></p>
+      </form>
+    </main>
+    <script type="module" src="/configure.js"></script>
+  </body>
+</html>

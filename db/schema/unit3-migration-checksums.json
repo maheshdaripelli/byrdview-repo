@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "S3_FUNCTIONS_AND_PLATFORM_MUTATORS",
+  "migrations": [
+    {
+      "name": "202609300101_unit3_roles_schemas_and_migration_metadata.sql",
+      "sha256": "ad9d9f255c5d76706a85651e9bcb827fb583a6bed7b8ca4fbc3a5bb087bccb41"
+    },
+    {
+      "name": "202609300102_unit3_configuration_authority_tables.sql",
+      "sha256": "68700f6c187ead3d513e6350c295f96e29f783a0fbd2b371c0f106c4b731671b"
+    },
+    {
+      "name": "202609300103_unit3_platform_control_and_pre_scope_diagnostic.sql",
+      "sha256": "e9e4991af26d2ad6c2c55d3cc5b225dd955a2f3ae087a13cc9892be03754a714"
+    },
+    {
+      "name": "202609300104_unit3_configuration_authority_functions.sql",
+      "sha256": "4b40bf65206d721d2ae65e18750a368f3793974911122836985a9e6e4b27d67b"
+    },
+    {
+      "name": "202609300105_unit3_policy_action_decision.sql",
+      "sha256": "5885c5d294246d59ef27f85b721bb3320e2b7481c12e74aad39cea63f1e1aa51"
+    },
+    {
+      "name": "202609300106_unit3_platform_restriction_mutators.sql",
+      "sha256": "d90d8802dcb3462f3e86c1cd85efe9efbb7386ae0d3dd7b2e5f95cbccb2350fe"
+    }
+  ]
+}

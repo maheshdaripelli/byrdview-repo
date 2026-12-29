@@ -1,0 +1,522 @@
+erDiagram
+  location ||--o{ machine : "location_id"
+  location |o--o{ problem : "added_by"
+  location ||--o{ selection : "location_id"
+  problem ||--o{ selection : "problem_id"
+  location ||--o{ notice : "location_id"
+  problem ||--o{ notice : "problem_id"
+  location ||--o{ situation : "location_id"
+  problem ||--o{ situation : "problem_id"
+  visitor |o--o{ situation : "visitor_id"
+  situation ||--o| journey : "situation_id"
+  situation ||--o| conversation : "situation_id"
+  situation ||--o{ message : "situation_id"
+  location ||--o{ ledger_entry : "location_id"
+  situation |o--o{ ledger_entry : "situation_id"
+  location ||--o{ provider_delivery : "location_id"
+  location ||--o{ operational_issue : "location_id"
+  location ||--o| camera_binding : "location_id"
+  location ||--o| desk_binding : "location_id"
+  location ||--o{ service_question : "location_id"
+  situation |o--o{ service_question : "situation_id"
+  provider_delivery ||--o{ observation : "delivery_id"
+  operational_issue ||--o{ observation : "issue_id"
+  location ||--o{ observation : "location_id"
+  location ||--o{ follow_through : "location_id"
+  situation ||--o{ follow_through : "situation_id"
+  location ||--o{ simulated_seam : "location_id"
+  location ||--o{ integration_attempt : "location_id"
+  location ||--o{ mock_vendor : "location_id"
+  location ||--o{ handling_pattern : "location_id"
+  visitor ||--o{ visitor_store : "visitor_id"
+  location ||--o{ visitor_store : "location_id"
+  visitor ||--o{ door_recognition : "visitor_id"
+  location ||--o{ door_recognition : "location_id"
+  visitor ||--o{ visitor_challenge : "visitor_id"
+  location ||--o{ visitor_challenge : "location_id"
+  location ||--o{ staff_role : "location_id"
+  location ||--o{ desk_grant : "location_id"
+  location ||--o| camera_ingress : "location_id"
+  location ||--o{ camera_inbox : "location_id"
+  location ||--o{ camera_rule : "location_id"
+  camera_inbox ||--o| camera_event : "inbox_id"
+  location ||--o{ camera_event : "location_id"
+  location ||--o{ machine_signal : "location_id"
+  location ||--o{ outbox_message : "location_id"
+  location ||--o{ vgm_decision : "location_id"
+  situation ||--o| vgm_decision : "situation_id"
+  location ||--o{ daily_brief : "location_id"
+  location |o..o{ audit : "location_id (no FK)"
+  location ||..o{ ladder_notice : "location_id (no FK)"
+  situation ||..o{ ladder_notice : "situation_id (no FK)"
+  location ||..o{ decision_packet : "location_id (no FK)"
+  situation ||..o| decision_packet : "situation_id (no FK)"
+  location ||..o{ written_authorization : "location_id (no FK)"
+  situation ||..o{ written_authorization : "situation_id (no FK)"
+  location ||..o{ work_order : "location_id (no FK)"
+  situation ||..o| work_order : "situation_id (no FK)"
+  situation ||..o{ incident_customer : "situation_id (no FK)"
+  visitor ||..o{ incident_customer : "visitor_id (no FK)"
+  location ||..o{ config_draft : "location_id (no FK)"
+  location ||..o{ config_history : "location_id (no FK)"
+  schema_version {
+    integer version PK
+    timestamptz applied_at
+  }
+  location {
+    uuid id PK
+    text slug UK
+    text name
+    text city
+    text street_address
+    text code_hash
+    boolean store_open
+    boolean mark_unavailable_allowed
+    integer credit_limit_cents
+    text timezone
+    smallint open_minute
+    smallint close_minute
+    boolean hours_enabled
+    timestamptz created_at
+    boolean opened_for_business
+    jsonb decisions
+    text public_id
+    smallint quiet_start_minute
+    smallint quiet_end_minute
+    boolean simulation_ack
+    jsonb question_notes
+    boolean mock_world
+    integer mock_seed
+    timestamptz mock_started_at
+    timestamptz mock_cursor
+    integer mock_skew_minutes
+    timestamptz vgm_reviewed_at
+    timestamptz mock_repaired_at
+    text mock_weak_machine
+    integer config_revision
+  }
+  machine {
+    uuid location_id PK, FK
+    text id PK
+    text name
+    text kind
+    text status
+    timestamptz retired_at
+    text retired_reason
+    timestamptz added_at
+  }
+  problem {
+    uuid id PK
+    text code UK
+    text source
+    text title
+    text summary
+    boolean customer_facing
+    text self_action
+    boolean safety
+    text wait
+    boolean system
+    uuid added_by FK
+    timestamptz created_at
+  }
+  selection {
+    uuid location_id PK, FK
+    uuid problem_id PK, FK
+    boolean enabled
+    text path
+    boolean customized
+    timestamptz updated_at
+  }
+  notice {
+    uuid id PK
+    uuid location_id FK
+    uuid problem_id FK
+    text dedupe_key
+    text source
+    text kind
+    text subject
+    text title
+    text reason
+    jsonb steps
+    timestamptz created_at
+    timestamptz promote_at
+  }
+  situation {
+    uuid id PK
+    uuid location_id FK
+    uuid problem_id FK
+    text dedupe_key
+    text source
+    text kind
+    text subject
+    text title
+    text reason
+    jsonb steps
+    text route
+    text status
+    text machine_id
+    text machine_name
+    text action
+    text resolution_note
+    text customer_token UK
+    timestamptz opened_at
+    timestamptz closed_at
+    text closed_by
+    uuid visitor_id FK
+    text priority
+    integer config_revision
+  }
+  journey {
+    uuid situation_id PK, FK
+    text unit
+    text customer_report
+    text verified_fact
+    text remedy
+    text told_customer
+    text delivery
+    text closure
+  }
+  conversation {
+    uuid situation_id PK, FK
+    text state
+    timestamptz updated_at
+  }
+  message {
+    uuid id PK
+    uuid situation_id FK
+    text speaker
+    text body
+    timestamptz at
+  }
+  audit {
+    uuid id PK
+    uuid location_id
+    timestamptz at
+    text actor
+    text action
+    jsonb detail
+  }
+  ledger_entry {
+    uuid id PK
+    uuid location_id FK
+    uuid situation_id FK
+    text action_code
+    integer amount_cents
+    text note
+    timestamptz created_at
+  }
+  provider_delivery {
+    uuid id PK
+    uuid location_id FK
+    text provider
+    bytea delivery_digest
+    text raw_body
+    text outcome
+    timestamptz received_at
+    uuid lineage_id
+  }
+  operational_issue {
+    uuid id PK
+    uuid location_id FK
+    text issue_key
+    text provider
+    text kind
+    text subject
+    text status
+    text verification
+    text mode
+    integer event_count
+    timestamptz opened_at
+    timestamptz last_event_at
+  }
+  camera_binding {
+    uuid location_id PK, FK
+    uuid tenant_id
+    uuid principal_id
+    uuid provider_connection_id
+    bytea connection_digest
+    integer connection_version
+    uuid mapping_revision_id
+    bytea mapping_digest
+    uuid cursor_id
+    text cursor_partition
+    integer cursor_version
+    integer next_sequence
+    integer lease_generation
+    bytea lease_token_hash
+  }
+  desk_binding {
+    uuid location_id PK, FK
+    uuid tenant_id
+    jsonb bundle
+  }
+  service_question {
+    uuid id PK
+    uuid location_id FK
+    uuid situation_id FK
+    uuid asked_by
+    text question_code
+    text state
+    boolean refund_posted
+    text port_result
+    timestamptz created_at
+  }
+  observation {
+    uuid id PK
+    uuid delivery_id FK
+    uuid issue_id FK
+    uuid location_id FK
+    text provider
+    text kind
+    text subject
+    timestamptz observed_at
+  }
+  follow_through {
+    uuid id PK
+    uuid location_id FK
+    uuid situation_id FK
+    text kind
+    text body
+    text actor
+    timestamptz created_at
+  }
+  simulated_seam {
+    uuid location_id PK, FK
+    text seam PK
+    text state
+    timestamptz updated_at
+  }
+  integration_attempt {
+    uuid id PK
+    uuid location_id FK
+    text source
+    text action
+    text result
+    text detail
+    timestamptz created_at
+  }
+  mock_vendor {
+    uuid id PK
+    uuid location_id FK
+    text source
+    text action
+    text result
+    boolean lock_moved
+    boolean money_sent
+    text detail
+    timestamptz created_at
+  }
+  handling_pattern {
+    uuid id PK
+    uuid location_id FK
+    text kind
+    text machine_key
+    text handling
+    text taught_by
+    integer times_taught
+    timestamptz updated_at
+  }
+  visitor {
+    uuid id PK
+    text phone UK
+    text name
+    timestamptz created_at
+    text email
+  }
+  visitor_store {
+    uuid visitor_id PK, FK
+    uuid location_id PK, FK
+    timestamptz registered_at
+  }
+  door_recognition {
+    uuid id PK
+    uuid visitor_id FK
+    uuid location_id FK
+    text result
+    boolean lock_moved
+    text unlock_outcome
+    text unlock_detail
+    timestamptz created_at
+  }
+  visitor_challenge {
+    uuid id PK
+    uuid visitor_id FK
+    uuid location_id FK
+    text code
+    timestamptz expires_at
+    timestamptz used_at
+    timestamptz created_at
+  }
+  staff_role {
+    uuid location_id PK, FK
+    text email PK
+    text role
+    uuid principal_id
+  }
+  desk_grant {
+    uuid location_id PK, FK
+    uuid principal_id PK
+    text desk PK
+  }
+  camera_ingress {
+    text connection_id PK
+    uuid location_id FK, UK
+    timestamptz created_at
+  }
+  camera_inbox {
+    uuid id PK
+    text connection_id
+    uuid location_id FK
+    timestamptz received_at
+    text verify_result
+    text raw_body
+    bytea delivery_digest
+    text outcome
+  }
+  camera_rule {
+    uuid location_id PK, FK
+    text rule_uuid PK
+    text problem_code
+    text name
+    timestamptz created_at
+  }
+  camera_event {
+    uuid id PK
+    uuid inbox_id FK, UK
+    uuid location_id FK
+    text shape
+    text rule_uuid
+    text event_uuid
+    text device_uuid
+    text rule_name
+    text camera_name
+    text activities
+    text summary
+    timestamptz occurred_at
+    text outcome
+    text detail
+    timestamptz received_at
+  }
+  machine_signal {
+    uuid id PK
+    uuid location_id FK
+    text machine_id
+    text machine_name
+    text kind
+    text source
+    text detail
+    timestamptz observed_at
+  }
+  outbox_message {
+    uuid id PK
+    uuid location_id FK
+    text channel
+    text audience
+    text to_label
+    text kind
+    text body
+    text secret
+    text delivery
+    timestamptz created_at
+  }
+  vgm_decision {
+    uuid id PK
+    uuid location_id FK
+    uuid situation_id FK, UK
+    text scenario
+    text state
+    text agree_label
+    text agreed_line
+    text declined_line
+    timestamptz created_at
+    timestamptz decided_at
+    timestamptz watch_until
+  }
+  daily_brief {
+    uuid id PK
+    uuid location_id FK
+    date brief_day
+    jsonb body
+    timestamptz created_at
+  }
+  ladder_notice {
+    uuid id PK
+    uuid location_id
+    uuid situation_id
+    text contact
+    text person_key
+    text body
+    timestamptz due_at
+    timestamptz planned_due
+    text delivery
+    boolean quiet_override
+    boolean stopped
+    timestamptz created_at
+  }
+  decision_packet {
+    uuid situation_id PK
+    uuid location_id
+    text happened
+    text impact
+    text did
+    text unknowns
+    text options
+    timestamptz deadline
+    text if_no_response
+    integer ceiling_cents
+    text state
+    timestamptz created_at
+  }
+  written_authorization {
+    uuid id PK
+    uuid situation_id
+    uuid location_id
+    text body
+    timestamptz created_at
+  }
+  work_order {
+    uuid situation_id PK
+    uuid location_id
+    text state
+    text detail
+    timestamptz accepted_at
+    timestamptz deadline
+    text fallback_note
+    timestamptz verified_at
+    timestamptz created_at
+    text assigned_to
+    uuid assigned_principal
+    text assigned_by
+    text accepted_by
+    timestamptz done_at
+    text done_by
+    text done_note
+    text outcome
+    text evidence_state
+    text evidence_note
+    timestamptz evidence_at
+    timestamptz escalated_at
+  }
+  incident_customer {
+    uuid situation_id PK
+    uuid visitor_id PK
+    timestamptz created_at
+  }
+  config_draft {
+    uuid id PK
+    uuid location_id
+    text code
+    text previous
+    text next
+    text state
+    timestamptz created_at
+  }
+  config_history {
+    uuid id PK
+    uuid location_id
+    text code
+    text previous
+    text next
+    text actor
+    timestamptz created_at
+  }

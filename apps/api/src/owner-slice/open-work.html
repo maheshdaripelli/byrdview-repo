@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open work — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Open work</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/team">People</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <h1>Open work</h1>
+      <p class="lede">
+        One open matter is one work order. The units are Access, Help, Report,
+        Remedy, and Follow-through. A customer report is not a verified fact.
+        A pending remedy is not money sent. Wash-dry-fold has no order here.
+        An empty list is not a calm store.
+      </p>
+      <div class="stack-cards" id="list"></div>
+    </main>
+    <script type="module" src="/open-work.js"></script>
+  </body>
+</html>

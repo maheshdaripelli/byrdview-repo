@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U4_CONTROLLED_EXECUTION_V1",
+  "predecessorAdditive": [
+    {
+      "name": "202610010107_unit3_u4_current_fact_read.sql",
+      "sha256": "149954c6a07e0749aff5af1ec874985b9bab6f048d8d1ce1afbd99ef0de33eaa"
+    }
+  ],
+  "migrations": [
+    {
+      "name": "202610010201_unit4_action_intent_and_action_root.sql",
+      "sha256": "f64ce781d098a8344c03bd6706ff221472f009ec65122721a5a280b1ac96338e"
+    },
+    {
+      "name": "202610010202_unit4_lifecycle_and_recheck.sql",
+      "sha256": "7bc88fc2c7cbb9296aff2cf755b6ab6855d0050a9384fc54d0fa41fe329ee4c7"
+    },
+    {
+      "name": "202610010203_unit4_delivery_recovery.sql",
+      "sha256": "902b59a0ba0a41f6872eeee911a8c5c9aa935c7486373c2e49864c8c86ec2e6f"
+    },
+    {
+      "name": "202610010204_unit4_receipt_result_and_reconciliation.sql",
+      "sha256": "7db9e63385b6a79c387549e1c3f9e3265543323fe8076c11f053087eaa9b3165"
+    },
+    {
+      "name": "202610010205_unit4_acl_ports_and_catalog_assertions.sql",
+      "sha256": "374c5ff30ba316348c2c1d71f87567e10492117749d7c384d397665314db4641"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@freebyrd/api",
+  "version": "0.1.0-baseline.1",
+  "private": true,
+  "type": "module"
+}

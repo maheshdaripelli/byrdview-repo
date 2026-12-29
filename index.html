@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shiftfree — what the store does when nobody is on duty</title>
+    <style>
+      :root {
+        --paper: #f3efe6;
+        --paper-2: #e7e1d4;
+        --ink: #1c1915;
+        --ink-soft: #4a453c;
+        --line: #d4cdb8;
+        --quiet: #6b6560;
+        --fix: #0f5c56;
+        --fix-bg: #e5f1ef;
+        --talk: #8a4b12;
+        --talk-bg: #f8efe4;
+        --you: #7a2430;
+        --you-bg: #f8e8ea;
+        --aside: #ece7dc;
+        --max: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Segoe UI", Candara, Calibri, sans-serif;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family:
+          Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 28px 0 8px;
+      }
+      .brand {
+        font-size: 22px;
+        margin: 0;
+      }
+      .eyebrow {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .hero {
+        padding: 56px 0 36px;
+        max-width: 760px;
+      }
+      h1 {
+        font-size: clamp(42px, 6vw, 72px);
+        line-height: 1.02;
+        margin: 0 0 20px;
+        max-width: 11em;
+      }
+      .lede {
+        font-size: 22px;
+        margin: 0;
+        max-width: 36em;
+      }
+      .rule {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 12px 0 0;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 44px);
+        line-height: 1.1;
+        margin: 0 0 12px;
+      }
+      .section-intro {
+        max-width: 38em;
+        margin: 0 0 28px;
+        color: var(--ink-soft);
+      }
+
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .outcome {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 16px 16px;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .outcome strong {
+        display: block;
+        font-family: Georgia, Palatino, serif;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      .outcome p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 16px;
+      }
+      .tag {
+        align-self: flex-start;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--aside);
+      }
+      .outcome.fix .tag {
+        background: var(--fix-bg);
+        color: var(--fix);
+      }
+      .outcome.talk .tag {
+        background: var(--talk-bg);
+        color: var(--talk);
+      }
+      .outcome.you .tag {
+        background: var(--you-bg);
+        color: var(--you);
+      }
+      .outcome em {
+        font-style: normal;
+        margin-top: auto;
+        font-size: 15px;
+      }
+
+      .questions {
+        display: grid;
+        gap: 0;
+        max-width: 760px;
+      }
+      .q {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 16px;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .q:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .num {
+        font-family: Georgia, Palatino, serif;
+        font-size: 28px;
+        color: var(--quiet);
+      }
+      .q h3 {
+        margin: 0 0 6px;
+        font-size: 26px;
+      }
+      .q p {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      .stories,
+      .switcher {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .stories button,
+      .switcher button {
+        font: inherit;
+        font-size: 16px;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .stories button[aria-pressed="true"],
+      .switcher button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .stories button:focus-visible,
+      .switcher button:focus-visible {
+        outline: 2px solid var(--fix);
+        outline-offset: 2px;
+      }
+      .band {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .band > h3 {
+        margin: 0 0 12px;
+        font-family: "Segoe UI", Candara, Calibri, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--quiet);
+      }
+      .flow-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .flow-row.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .flow-row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+      .box {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 14px 16px;
+      }
+      .band .box {
+        background: var(--paper);
+        border-color: transparent;
+      }
+      .box h3 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      .box p,
+      .band li {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 16px;
+      }
+      .box p + p {
+        margin-top: 8px;
+      }
+      .band ul {
+        margin: 0;
+        padding-left: 1.15em;
+      }
+      .band li {
+        margin: 10px 0;
+      }
+      .band li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .then {
+        margin: 12px 0;
+        color: var(--quiet);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      .tech-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      #arch-technical[hidden],
+      #arch-plain[hidden] {
+        display: none;
+      }
+      .jump {
+        display: inline-block;
+        margin-top: 22px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--ink);
+        text-decoration: none;
+      }
+      .chart {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 18px 20px;
+        margin: 0 0 22px;
+      }
+      .chart-title {
+        margin: 0 0 16px;
+        font-family: Georgia, Palatino, serif;
+        font-size: 22px;
+      }
+      .chart-row {
+        display: grid;
+        gap: 10px;
+      }
+      .chart-row.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .chart-row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chart-row.one {
+        justify-items: center;
+      }
+      .node {
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        background: white;
+        padding: 12px 10px;
+        text-align: center;
+        font-family: Georgia, Palatino, serif;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      .node small {
+        display: block;
+        margin-top: 4px;
+        font-family: "Segoe UI", Candara, Calibri, sans-serif;
+        font-size: 13px;
+        line-height: 1.3;
+        color: var(--ink-soft);
+        font-weight: 400;
+      }
+      .node.core {
+        width: min(320px, 100%);
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .node.core small {
+        color: #d9d3c6;
+      }
+      .node.fix {
+        border-color: var(--fix);
+      }
+      .node.talk {
+        border-color: var(--talk);
+      }
+      .node.you {
+        border-color: var(--you);
+      }
+      .fork {
+        margin: 0;
+      }
+      .fork .legs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .fork.two .legs {
+        grid-template-columns: 1fr 1fr;
+      }
+      .fork .legs i {
+        display: block;
+        width: 2px;
+        height: 16px;
+        margin: 0 auto;
+        background: var(--ink);
+      }
+      .fork .bar {
+        height: 2px;
+        margin: 0 12.5%;
+        background: var(--ink);
+      }
+      .fork.two .bar {
+        margin: 0 25%;
+      }
+      .fork .stem {
+        width: 2px;
+        height: 16px;
+        margin: 0 auto;
+        background: var(--ink);
+      }
+      .stack-arrow {
+        display: none;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .narrative,
+      .alert {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .narrative h3 {
+        margin: 0 0 8px;
+        font-size: 32px;
+      }
+      .stop {
+        display: inline-block;
+        margin-bottom: 14px;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--aside);
+      }
+      .stop.fix {
+        background: var(--fix-bg);
+        color: var(--fix);
+      }
+      .stop.talk {
+        background: var(--talk-bg);
+        color: var(--talk);
+      }
+      .stop.you {
+        background: var(--you-bg);
+        color: var(--you);
+      }
+      .narrative p {
+        margin: 0 0 12px;
+      }
+      .narrative p:last-child {
+        margin: 0;
+      }
+      .alert h3 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      .alert .who {
+        margin: 0 0 16px;
+        color: var(--quiet);
+        font-size: 14px;
+      }
+      .alert dl {
+        margin: 0;
+      }
+      .alert dt {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--quiet);
+        margin-top: 12px;
+      }
+      .alert dd {
+        margin: 2px 0 0;
+      }
+      .quiet-note {
+        margin: 14px 0 0;
+        color: var(--quiet);
+        font-size: 14px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 28px;
+      }
+      .controls article h3 {
+        margin: 0 0 6px;
+        font-size: 24px;
+      }
+      .controls article p {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      footer {
+        padding: 8px 0 48px;
+        color: var(--ink-soft);
+        font-size: 16px;
+        max-width: 40em;
+      }
+
+      @media (max-width: 860px) {
+        .outcomes,
+        .flow-row,
+        .chart-row.four {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow-row.three,
+        .tech-grid {
+          grid-template-columns: 1fr;
+        }
+        .story,
+        .controls,
+        .flow-row.two {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          max-width: none;
+        }
+        .fork {
+          display: none;
+        }
+        .stack-arrow {
+          display: flex;
+          justify-content: center;
+          height: 28px;
+        }
+        .stack-arrow::before {
+          content: "";
+          width: 2px;
+          background: var(--ink);
+        }
+      }
+      @media (max-width: 560px) {
+        body {
+          font-size: 17px;
+        }
+        .wrap {
+          width: min(var(--max), calc(100% - 28px));
+        }
+        .outcomes,
+        .flow-row,
+        .flow-row.two,
+        .chart-row.four,
+        .chart-row.two {
+          grid-template-columns: 1fr;
+        }
+        .outcome {
+          min-height: 0;
+        }
+        .q {
+          grid-template-columns: 36px 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="brand">Shiftfree</p>
+        <p class="eyebrow">A founder walkthrough</p>
+      </header>
+
+      <div class="hero">
+        <h1>The manager on duty when the store is empty.</h1>
+        <p class="lede">
+          Shiftfree watches the laundry, ignores what is ordinary, and acts on
+          the rest. It fixes the simple things, talks to the customer when they
+          can solve it, and calls you when a person has to decide.
+        </p>
+        <a class="jump" href="#architecture">See the diagram</a>
+      </div>
+      <hr class="rule" />
+
+      <section>
+        <h2>Four ways a moment can end.</h2>
+        <p class="section-intro">
+          Cameras, machines, wash-and-fold orders, and customer texts all come
+          in. Almost all of it is a normal day. These are the only four endings.
+        </p>
+        <div class="outcomes">
+          <article class="outcome">
+            <span class="tag">Set aside</span>
+            <strong>Ordinary.</strong>
+            <p>
+              Someone walked in during open hours. A washer started. A bag was
+              scanned and paid.
+            </p>
+            <em>You hear nothing.</em>
+          </article>
+          <article class="outcome fix">
+            <span class="tag">Shiftfree</span>
+            <strong>The store fixes it.</strong>
+            <p>
+              A card reader is restarted. A payment is tried once more. A
+              customer is told their washer is still running.
+            </p>
+            <em>You hear nothing unless the fix fails.</em>
+          </article>
+          <article class="outcome talk">
+            <span class="tag">Customer</span>
+            <strong>We talk to them.</strong>
+            <p>
+              The load is unbalanced. They want a different pickup time. A
+              missing sock is under the credit you allowed.
+            </p>
+            <em
+              >You hear about it only if they ask for you, or the offer is not
+              enough.</em
+            >
+          </article>
+          <article class="outcome you">
+            <span class="tag">You</span>
+            <strong>A person decides.</strong>
+            <p>
+              Someone is inside after close. Water is on the floor. The claim is
+              large, legal, or the customer wants the owner.
+            </p>
+            <em
+              >You get one note: what happened, what was already done, and what
+              to do.</em
+            >
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>It asks three questions, then stops.</h2>
+        <p class="section-intro">
+          Same order every time. The first yes is the ending. It does not keep
+          looking for a more dramatic one.
+        </p>
+        <div class="questions">
+          <article class="q">
+            <div class="num">1</div>
+            <div>
+              <h3>Is this just the store running?</h3>
+              <p>
+                If yes, it is filed and forgotten. A text that only asks for
+                status, on an order that is on time, gets a straight answer and
+                ends the same way.
+              </p>
+            </div>
+          </article>
+          <article class="q">
+            <div class="num">2</div>
+            <div>
+              <h3>Is there one simple fix?</h3>
+              <p>
+                Restart the reader. Stop a leaking washer. Retry a card once.
+                Move a pickup onto a time you already publish. If that works, it
+                ends. If it fails, the next question is asked. The same fix is
+                not tried forever.
+              </p>
+            </div>
+          </article>
+          <article class="q">
+            <div class="num">3</div>
+            <div>
+              <h3>Can the customer finish it?</h3>
+              <p>
+                We tell them the next physical step, offer the pickup times you
+                already allow, or offer a credit up to the amount you set. If
+                they go quiet, get abusive, or ask for the owner, it comes to
+                you.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Walk a real moment.</h2>
+        <p class="section-intro">
+          Use these in the conversation. Each one stops at a different place.
+        </p>
+        <div class="stories" role="group" aria-label="Examples">
+          <button type="button" aria-pressed="true" data-story="leak">
+            A leak
+          </button>
+          <button type="button" aria-pressed="false" data-story="sock">
+            A missing sock
+          </button>
+          <button type="button" aria-pressed="false" data-story="night">
+            Someone after close
+          </button>
+          <button type="button" aria-pressed="false" data-story="status">
+            “Where is my order?”
+          </button>
+        </div>
+        <div class="story">
+          <div class="narrative">
+            <span class="stop you" id="stop">Comes to you</span>
+            <h3 id="story-title">Washer 4 reports water.</h3>
+            <div id="story-body"></div>
+          </div>
+          <aside class="alert" aria-live="polite">
+            <h3 id="alert-title">What you receive</h3>
+            <p class="who" id="alert-who">A message to the owner</p>
+            <dl id="alert-body"></dl>
+            <p class="quiet-note">
+              Example, for the walkthrough. Not a live store alert.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section>
+        <h2>What you decide once.</h2>
+        <p class="section-intro">
+          Shiftfree does not invent store policy. You set it. After that, the
+          same rules run on every shift, including the empty ones.
+        </p>
+        <div class="controls">
+          <article>
+            <h3>Hours</h3>
+            <p>
+              Open hours are ordinary traffic. A person inside after close is a
+              call to you, with the clip.
+            </p>
+          </article>
+          <article>
+            <h3>The credit limit</h3>
+            <p>
+              A missing sock under your number can be offered without you.
+              Anything over it, or any mention of a lawyer or a chargeback,
+              comes to you. Until you set the number, every claim comes to you.
+            </p>
+          </article>
+          <article>
+            <h3>What a machine may do alone</h3>
+            <p>
+              You choose whether a reader may be restarted, and whether a washer
+              may be stopped from afar. If you have not allowed it, Shiftfree
+              only takes that machine off the floor and tells you.
+            </p>
+          </article>
+          <article>
+            <h3>How long a finished order waits</h3>
+            <p>
+              Two reminders go to the customer. After that, you decide whether
+              the clothes stay or are handled under your hold policy. Shiftfree
+              does not throw anything out.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>How it is put together.</h2>
+        <p class="section-intro">
+          Same system, two drawings. The first is the one to leave on screen.
+          The second is for the moment someone asks what happens inside.
+        </p>
+        <div class="switcher" role="group" aria-label="Architecture detail">
+          <button type="button" aria-pressed="true" data-arch="plain">
+            Plain
+          </button>
+          <button type="button" aria-pressed="false" data-arch="technical">
+            A bit more technical
+          </button>
+        </div>
+
+        <div id="arch-plain">
+          <figure class="chart">
+            <p class="chart-title">The diagram</p>
+            <div class="chart-row four">
+              <div class="node">Cameras<small>Rhombus</small></div>
+              <div class="node">Machines<small>Washers and dryers</small></div>
+              <div class="node">
+                Wash and fold<small>Bags and payments</small>
+              </div>
+              <div class="node">Texts<small>From customers</small></div>
+            </div>
+            <div class="fork" aria-hidden="true">
+              <div class="legs"><i></i><i></i><i></i><i></i></div>
+              <div class="bar"></div>
+              <div class="stem"></div>
+            </div>
+            <div class="stack-arrow" aria-hidden="true"></div>
+            <div class="chart-row one">
+              <div class="node core">
+                One open issue<small>Ordinary noise is dropped first</small>
+              </div>
+            </div>
+            <div class="fork out" aria-hidden="true">
+              <div class="stem"></div>
+              <div class="bar"></div>
+              <div class="legs"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="stack-arrow" aria-hidden="true"></div>
+            <div class="chart-row four">
+              <div class="node">Set aside<small>You hear nothing</small></div>
+              <div class="node fix">Fix it<small>One try</small></div>
+              <div class="node talk">
+                Talk to them<small>Inside your rules</small>
+              </div>
+              <div class="node you">
+                You decide<small>One note, plus the clip</small>
+              </div>
+            </div>
+          </figure>
+          <div class="band">
+            <h3>The store already has these</h3>
+            <div class="flow-row">
+              <article class="box">
+                <h3>Cameras</h3>
+                <p>
+                  Rhombus. The video stays there. Shiftfree gets a note, and the
+                  clip only when a person needs to look.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Machines</h3>
+                <p>
+                  A washer stops, a card reader goes quiet, or a leak sensor
+                  trips.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Wash and fold</h3>
+                <p>
+                  A bag is dropped, a promise time passes, a card fails, a
+                  pickup is missed.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Customer texts</h3>
+                <p>
+                  They ask where an order is, or they answer when we ask them to
+                  do something.
+                </p>
+              </article>
+            </div>
+          </div>
+          <p class="then">Then</p>
+          <div class="band">
+            <h3>Shiftfree turns the noise into one issue</h3>
+            <div class="flow-row three">
+              <article class="box">
+                <h3>Set aside the ordinary</h3>
+                <p>
+                  Open-hours door motion, a washer that started normally, a bag
+                  that was scanned and paid.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Keep one issue</h3>
+                <p>
+                  Water on the floor joins the leaking washer. It does not
+                  become a second call.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Pick one ending</h3>
+                <p>
+                  A simple fix, a conversation with the customer, or a note to
+                  you. The first one that fits is the one that runs.
+                </p>
+              </article>
+            </div>
+          </div>
+          <p class="then">One of these</p>
+          <div class="flow-row">
+            <article class="box">
+              <h3>Set aside</h3>
+              <p>Filed. You hear nothing.</p>
+            </article>
+            <article class="box">
+              <h3>The store fixes it</h3>
+              <p>
+                One try. If it fails, the next ending is chosen. The same try is
+                not repeated.
+              </p>
+            </article>
+            <article class="box">
+              <h3>We talk to them</h3>
+              <p>One goal. A credit stays inside the limit you set.</p>
+            </article>
+            <article class="box">
+              <h3>You decide</h3>
+              <p>
+                What happened, what was already done, and the clip if a camera
+                saw it.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div id="arch-technical" hidden>
+          <figure class="chart">
+            <p class="chart-title">The diagram, one level in</p>
+            <div class="chart-row four">
+              <div class="node">
+                Rhombus<small>Signed alert. Video stays there</small>
+              </div>
+              <div class="node">
+                Machines<small>Faults and leak sensors</small>
+              </div>
+              <div class="node">
+                Orders<small>Promise time and payment</small>
+              </div>
+              <div class="node">
+                Texts<small>In and out on one thread</small>
+              </div>
+            </div>
+            <div class="fork" aria-hidden="true">
+              <div class="legs"><i></i><i></i><i></i><i></i></div>
+              <div class="bar"></div>
+              <div class="stem"></div>
+            </div>
+            <div class="stack-arrow" aria-hidden="true"></div>
+            <div class="chart-row one">
+              <div class="node core">
+                Case file<small>Stays open until it is finished</small>
+              </div>
+            </div>
+            <div class="fork out two" aria-hidden="true">
+              <div class="stem"></div>
+              <div class="bar"></div>
+              <div class="legs"><i></i><i></i></div>
+            </div>
+            <div class="stack-arrow" aria-hidden="true"></div>
+            <div class="chart-row two">
+              <div class="node">
+                Rules<small>Pick the ending. A failed try is spent</small>
+              </div>
+              <div class="node">
+                Language<small
+                  >Read, talk, describe the clip, write your note</small
+                >
+              </div>
+            </div>
+            <div class="fork two" aria-hidden="true">
+              <div class="legs"><i></i><i></i></div>
+              <div class="bar"></div>
+              <div class="stem"></div>
+            </div>
+            <div class="stack-arrow" aria-hidden="true"></div>
+            <div class="chart-row two">
+              <div class="node talk">
+                Customer<small>The reply on their thread</small>
+              </div>
+              <div class="node you">
+                You<small>The note. Close it, or send it back</small>
+              </div>
+            </div>
+          </figure>
+          <div class="band">
+            <h3>Outside Shiftfree</h3>
+            <div class="flow-row">
+              <article class="box">
+                <h3>Rhombus</h3>
+                <p>
+                  A rule sends a signed alert: person after close, a fall,
+                  tamper, or a camera offline. Open-hours motion is a rule we
+                  leave off.
+                </p>
+                <p>
+                  Video stays in Rhombus. The clip is requested when the case is
+                  opened.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Machines</h3>
+                <p>
+                  Faults, reader status, and leak sensors arrive as events. A
+                  restart or a remote stop runs only if that store has allowed
+                  it.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Orders</h3>
+                <p>
+                  Drop-off, promise time, payment, and pickup live in the
+                  wash-and-fold system. Shiftfree reads them and writes back a
+                  retry, a hold, or a published pickup window.
+                </p>
+              </article>
+              <article class="box">
+                <h3>Messages</h3>
+                <p>
+                  Inbound texts open a case or join the order that is already
+                  open. Replies go back on the same thread.
+                </p>
+              </article>
+            </div>
+          </div>
+          <p class="then">
+            One case file per issue. It stays open across a restart, including a
+            72-hour no-show.
+          </p>
+          <div class="tech-grid">
+            <div class="band">
+              <h3>Rules, every time</h3>
+              <ul>
+                <li>
+                  <strong>Accept, then work.</strong> The alert is checked and
+                  stored before anything else runs.
+                </li>
+                <li>
+                  <strong>Drop noise.</strong> Duplicates, flickers, and a
+                  normal open day are filed.
+                </li>
+                <li>
+                  <strong>One open case</strong> for that machine, order, or
+                  camera zone. A new beep joins it.
+                </li>
+                <li>
+                  <strong>The rules pick the ending</strong> from the hours and
+                  the credit limit on that store. Wording does not get a vote.
+                </li>
+                <li>
+                  <strong>A simple fix is one action:</strong> restart a reader,
+                  stop a washer, retry a card once, or send a status taken from
+                  the order. A failed try is spent. After three, it comes to
+                  you.
+                </li>
+                <li>
+                  <strong>Timers sit on the case.</strong> Ten minutes for a
+                  reply at the machine. Seventy-two hours for a forgotten
+                  pickup.
+                </li>
+              </ul>
+            </div>
+            <div class="band">
+              <h3>Language, only when a person is in it</h3>
+              <ul>
+                <li>
+                  <strong>Read the text.</strong> Name what they want: status, a
+                  new time, a missing item, payment, machine help, or the owner.
+                </li>
+                <li>
+                  <strong>Talk, inside one goal.</strong> The order system
+                  rejects a credit over the limit. The conversation cannot raise
+                  it.
+                </li>
+                <li>
+                  <strong>Describe the clip</strong> for your note. That
+                  description does not decide whether you are called.
+                  After-hours and water already did.
+                </li>
+                <li>
+                  <strong>Write your note.</strong> What happened, what was
+                  tried, what to do next. Then it stops.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="then">Who hears the result</p>
+          <div class="flow-row two">
+            <article class="box">
+              <h3>The customer</h3>
+              <p>
+                A reply on their thread, or a request they can actually do: move
+                the clothes, confirm the bag, update the card, pick a published
+                window.
+              </p>
+            </article>
+            <article class="box">
+              <h3>You</h3>
+              <p>
+                One note. The clip plays from Rhombus when you open it. You
+                close the case, or send it back through the rules.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Cameras are Rhombus. The video stays there. Shiftfree keeps a note of
+          what the camera reported and shows you the clip when a moment needs
+          you. The washer connection and the wash-and-fold system are the next
+          choices. The four endings above do not change when those are picked.
+        </p>
+      </footer>
+    </div>
+    <script>
+      const stories = {
+        leak: {
+          stop: "Comes to you",
+          tone: "you",
+          title: "Washer 4 reports water.",
+          paragraphs: [
+            "Shiftfree stops that washer, if you have allowed a remote stop, and takes it off the list so the next customer is sent to another machine.",
+            "Stopping the water is not the repair. The floor still needs a person. You get one note, and the alert stays open until you say it is handled.",
+          ],
+          who: "A message to the owner",
+          rows: [
+            ["What happened", "Washer 4 reported water."],
+            ["Already done", "Machine stopped and marked unavailable."],
+            ["Still needs you", "Check the floor. Call repair if it is wet."],
+            ["Clip", "Front row, about two minutes."],
+          ],
+        },
+        sock: {
+          stop: "We talk to the customer",
+          tone: "talk",
+          title: "A customer says a sock is missing.",
+          paragraphs: [
+            "The order matches. The amount is under the credit you set. Shiftfree offers that credit and is done if they accept.",
+            "If the item is worth more than your limit, or they say chargeback or lawyer, the offer is not sent. You get the thread instead, with no apology that admits the sock was lost.",
+          ],
+          who: "You see this only if it is over your limit",
+          rows: [
+            ["Customer", "Order 1842, picked up yesterday."],
+            ["Ask", "One pair of socks."],
+            ["Offered", "The credit you already approved."],
+            ["If they refuse", "It comes to you. Nothing further is promised."],
+          ],
+        },
+        night: {
+          stop: "Comes to you",
+          tone: "you",
+          title: "Someone is inside after close.",
+          paragraphs: [
+            "No machine is running. This is not a customer to coach. Shiftfree does not send them a text and hope.",
+            "You are told right away. A blurry picture still comes to you. Safety is not held back for a clearer frame.",
+          ],
+          who: "A message to the owner, immediately",
+          rows: [
+            ["What happened", "A person is in the store after hours."],
+            [
+              "Already done",
+              "The clip is attached. No customer text was sent.",
+            ],
+            ["Still needs you", "Look at the clip and decide who goes."],
+            ["Why you", "Nobody on site can finish this from a phone script."],
+          ],
+        },
+        status: {
+          stop: "Set aside",
+          tone: "",
+          title: "“Where is my order?”",
+          paragraphs: [
+            "The order is inside the time we promised, and nothing is wrong with it. Shiftfree replies with the status, the ready time, and the pickup window, taken from the order itself.",
+            "The reply goes only to the customer. If the order were actually late, this would become a conversation about a new pickup time you already allow.",
+          ],
+          who: "What the customer receives",
+          rows: [
+            ["Reply", "Your order is in progress and on time."],
+            ["Ready", "Today, 4:30 pm."],
+            ["Pickup", "Today from 5:00 to 7:00 pm."],
+            ["Sent to you", "Nothing. The order is healthy."],
+          ],
+        },
+      };
+
+      const stopEl = document.getElementById("stop");
+      const titleEl = document.getElementById("story-title");
+      const bodyEl = document.getElementById("story-body");
+      const whoEl = document.getElementById("alert-who");
+      const alertBody = document.getElementById("alert-body");
+      const buttons = document.querySelectorAll(".stories button");
+
+      function show(key) {
+        const story = stories[key];
+        stopEl.textContent = story.stop;
+        stopEl.className = "stop" + (story.tone ? " " + story.tone : "");
+        titleEl.textContent = story.title;
+        bodyEl.replaceChildren();
+        story.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          bodyEl.appendChild(p);
+        });
+        whoEl.textContent = story.who;
+        alertBody.replaceChildren();
+        story.rows.forEach(([label, value]) => {
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = value;
+          alertBody.append(dt, dd);
+        });
+        buttons.forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.story === key),
+          );
+        });
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => show(button.dataset.story));
+      });
+      show("leak");
+
+      const archButtons = document.querySelectorAll(".switcher button");
+      const archPlain = document.getElementById("arch-plain");
+      const archTechnical = document.getElementById("arch-technical");
+      archButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const technical = button.dataset.arch === "technical";
+          archPlain.hidden = technical;
+          archTechnical.hidden = !technical;
+          archButtons.forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

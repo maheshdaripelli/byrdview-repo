@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "generatedBy": "Unit 2 migration verification",
+  "migrations": [
+    {
+      "name": "202609300001_unit2_roles_and_schemas.sql",
+      "sha256": "bd1f84526bc3b8a2f77cd5a94466198ad5bfa2d0326824133e80bedab2c5396c"
+    },
+    {
+      "name": "202609300002_unit2_scope_and_rls.sql",
+      "sha256": "fa4a56bf0ef74e4c028ea8ee6c166f5e90228291178a95a7c4d9c138d958ec7d"
+    },
+    {
+      "name": "202609300003_unit2_append_only_audit.sql",
+      "sha256": "1a92d59176522aa9655770adfe403f4ba2492d43b8a4bc52942788303a5e7f66"
+    },
+    {
+      "name": "202609300004_unit2_reservation_outbox.sql",
+      "sha256": "cf925fc47a1f0bbc2888aece33f66db07f820bfd060c45a59f45f0b5f068889e"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open a store — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <main class="sign">
+      <form class="card stack" id="form">
+        <div>
+          <p class="kicker">FreeByrd</p>
+          <h1>Open the store.</h1>
+          <p class="lede">
+            This starts onboarding for this business and this location. Name
+            the store, then set the hours and the refund ceiling. Confirm that
+            card readers and the door are not connected. The camera connects
+            later through its webhook. Missing facts stay unconfirmed until you
+            check that box. This page does not activate the store. No money is
+            sent. The lock does not open.
+          </p>
+        </div>
+        <label class="field"
+          >Store name<input name="name" required minlength="2" maxlength="80"
+        /></label>
+        <label class="field"
+          >City<input name="city" required minlength="2" maxlength="80"
+        /></label>
+        <label class="field"
+          >Store address<input
+            name="address"
+            required
+            minlength="5"
+            maxlength="120"
+            autocomplete="street-address"
+            placeholder="900 E Palm Valley Blvd"
+        /></label>
+        <fieldset>
+          <legend>Hours</legend>
+          <label class="choice">
+            <input type="radio" name="storeOpen" value="open" required />
+            The hours setting says open
+          </label>
+          <label class="choice">
+            <input type="radio" name="storeOpen" value="closed" />
+            The hours setting says closed
+          </label>
+        </fieldset>
+        <label class="field">
+          Refund ceiling in dollars
+          <input
+            name="ceiling"
+            type="number"
+            min="0"
+            max="10"
+            step="0.01"
+            required
+          />
+        </label>
+        <p class="fine">
+          This is the most a refund request can ask. No money is sent. The
+          ceiling cannot be more than $10.
+        </p>
+        <label class="choice">
+          <input type="checkbox" name="simulated" value="yes" required />
+          Card readers and the door are not connected. The camera connects later
+          through its webhook
+        </label>
+        <button class="primary" type="submit">Open the store</button>
+        <p role="alert" id="error"></p>
+      </form>
+    </main>
+    <script type="module" src="/onboard.js"></script>
+  </body>
+</html>

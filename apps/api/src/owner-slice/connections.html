@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connections — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Connections</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/team">People</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <h1>Connections</h1>
+      <p class="lede">
+        The camera and the door can be real: the camera vendor sends signed
+        deliveries, and an authorized phone door check can ask Rhombus to
+        unlock. Every row under Mock APIs is a mock with synthetic rows behind
+        it. A real card reader, machine, wash-dry-fold desk, phone, text
+        provider, or payment portal replaces its mock later. A mock result does
+        not read a card, run a machine, release an order, place a call, send a
+        message, or send money. A successful unlock command is not proof the
+        lock moved.
+      </p>
+      <h2>Real connections</h2>
+      <div class="stack-cards" id="real"></div>
+      <h2>Simulated store</h2>
+      <p class="lede">
+        A script stands in for the machines, card readers and the wash-dry-fold
+        desk, so the store has history without anyone clicking. Every event it
+        writes is marked simulated. It never scripts a camera, a person at the
+        door, or a safety problem. Camera events come only from the real camera.
+      </p>
+      <div class="stack-cards" id="world"></div>
+      <h2>Mock APIs</h2>
+      <div class="stack-cards" id="list"></div>
+      <h2>Simulated texts and emails</h2>
+      <p class="lede">
+        What would have gone out if a text and email provider were connected.
+        None of these was sent.
+      </p>
+      <div class="stack-cards" id="outbox"></div>
+    </main>
+    <script type="module" src="/connections.js"></script>
+  </body>
+</html>

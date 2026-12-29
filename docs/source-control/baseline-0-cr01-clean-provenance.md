@@ -1,0 +1,1 @@
+External clean-provenance evidence is retained at `/home/ubuntu/freebyrd-baseline-0-cr01-provenance-20260930/deliverable/`. The original 11/12 stop package remains preserved and is not replaced. This repository records only the Baseline 1 scaffold after clean provenance passed.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <main class="sign">
+      <form class="card stack" id="form">
+        <div>
+          <p class="kicker">FreeByrd</p>
+          <h1>Open the business.</h1>
+          <p class="lede">
+            This creates your sign-in and the company. The next step is the
+            store.
+          </p>
+        </div>
+        <label class="field"
+          >Your name<input
+            name="name"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="80"
+        /></label>
+        <label class="field"
+          >Business name<input
+            name="business"
+            autocomplete="organization"
+            required
+            minlength="2"
+            maxlength="80"
+        /></label>
+        <label class="field"
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            maxlength="254"
+        /></label>
+        <label class="field"
+          >Password<input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="12"
+            maxlength="128"
+        /></label>
+        <button class="primary" type="submit">Create the operator</button>
+        <p>Already registered? <a href="/sign-in">Sign in</a></p>
+        <p role="alert" id="error"></p>
+      </form>
+    </main>
+    <script type="module" src="/register.js"></script>
+  </body>
+</html>

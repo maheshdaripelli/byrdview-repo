@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Activity — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Activity</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/team">People</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <h1>Activity</h1>
+      <p class="lede">
+        This is the record of reports that left the desk. A reason is not a
+        verified repair, and it is not a refund.
+      </p>
+      <div class="stack-cards" id="list"></div>
+      <h2>Audit trail</h2>
+      <p class="lede">
+        Every recorded click and event at this store, newest first. It is a
+        record of what this app recorded. Devices and messages are simulated,
+        so it is not proof of what happened in the store.
+      </p>
+      <form class="card stack" id="audit-form">
+        <label class="field"
+          >From<input name="from" type="date"
+        /></label>
+        <label class="field">To<input name="to" type="date" /></label>
+        <label class="field"
+          >Who<select name="who">
+            <option value="">Everyone</option>
+            <option value="OWNER">Owner and staff</option>
+            <option value="VIRTUAL_GM">Virtual GM</option>
+            <option value="CUSTOMER_SERVICE">Customer Service</option>
+            <option value="CUSTOMER">Customer</option>
+            <option value="SIMULATOR">Simulated store</option>
+            <option value="MANAGER">Scripted reply</option>
+            <option value="SYSTEM">System</option>
+          </select></label
+        >
+        <button class="primary" type="submit">Show</button>
+        <a id="audit-csv" href="/api/audit.csv">Download as a spreadsheet file</a>
+        <p role="status" id="audit-note"></p>
+        <p role="alert" id="audit-error"></p>
+      </form>
+      <div class="stack-cards" id="audit"></div>
+    </main>
+    <script type="module" src="/activity.js"></script>
+  </body>
+</html>

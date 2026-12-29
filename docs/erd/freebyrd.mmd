@@ -1,0 +1,779 @@
+erDiagram
+  tenant_location__tenant ||--o{ tenant_location__location : ""
+  tenant_location__tenant ||--o{ identity_scope__principal : ""
+  identity_scope__principal ||--o{ identity_scope__principal_scope : ""
+  tenant_location__location |o--o{ identity_scope__principal_scope : ""
+  tenant_location__tenant ||--o| evidence_audit__audit_head : ""
+  tenant_location__location |o--o{ evidence_audit__audit_event : ""
+  identity_scope__principal |o--o{ evidence_audit__audit_event : ""
+  tenant_location__location |o--o{ action_ledger_delivery__normalized_consequence : ""
+  tenant_location__location |o--o{ action_ledger_delivery__action_reservation : ""
+  action_ledger_delivery__normalized_consequence ||--o| action_ledger_delivery__action_reservation : ""
+  evidence_audit__audit_event ||--o{ action_ledger_delivery__action_reservation : ""
+  tenant_location__location |o--o{ action_ledger_delivery__canonical_event_outbox : ""
+  action_ledger_delivery__action_reservation ||--o| action_ledger_delivery__canonical_event_outbox : ""
+  identity_scope__principal ||--o{ configuration_authority__authority_assignment : ""
+  configuration_authority__authority_assignment ||--o{ configuration_authority__authority_assignment_event : ""
+  tenant_location__tenant ||--o{ configuration_authority__configuration_revision : ""
+  tenant_location__location |o--o{ configuration_authority__configuration_revision : ""
+  identity_scope__principal ||--o{ configuration_authority__configuration_revision : ""
+  configuration_authority__authority_assignment ||--o{ configuration_authority__configuration_revision : ""
+  configuration_authority__configuration_revision |o--o{ configuration_authority__configuration_revision : ""
+  configuration_authority__configuration_revision ||--o{ configuration_authority__configuration_state_event : ""
+  configuration_authority__authority_assignment |o--o{ configuration_authority__configuration_state_event : ""
+  tenant_location__tenant ||--o{ platform_control__platform_restriction_revision : ""
+  configuration_authority__authority_assignment ||--o{ platform_control__platform_restriction_revision : ""
+  platform_control__platform_restriction_revision ||--o{ platform_control__platform_restriction_event : ""
+  configuration_authority__authority_assignment ||--o{ platform_control__platform_restriction_event : ""
+  identity_scope__principal ||--o{ policy_action__policy_decision : ""
+  configuration_authority__authority_assignment |o--o{ policy_action__policy_decision : ""
+  configuration_authority__configuration_revision |o--o{ policy_action__policy_decision : ""
+  configuration_authority__configuration_state_event |o--o{ policy_action__policy_decision : ""
+  tenant_location__tenant ||--o{ action_ledger_delivery__controlled_action : ""
+  tenant_location__location |o--o{ action_ledger_delivery__controlled_action : ""
+  identity_scope__principal ||--o{ action_ledger_delivery__controlled_action : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_intent_snapshot : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_intent_subject : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_bound_parameter : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_outcome_plan_snapshot : ""
+  action_ledger_delivery__action_state_catalog ||--o{ action_ledger_delivery__action_state_current : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_state_current : ""
+  action_ledger_delivery__action_state_catalog |o--o{ action_ledger_delivery__action_state_transition : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_state_transition : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_execution_recheck : ""
+  action_ledger_delivery__action_local_simulator_fixture ||--o{ action_ledger_delivery__action_local_simulator_fixture_revocation : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_consumer_inbox : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_delivery_claim : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_delivery_attempt : ""
+  action_ledger_delivery__action_execution_recheck ||--o{ action_ledger_delivery__action_delivery_attempt : ""
+  tenant_location__tenant ||--o{ action_ledger_delivery__action_consumer_checkpoint : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_replay_reference : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_execution_receipt : ""
+  action_ledger_delivery__action_delivery_attempt ||--o| action_ledger_delivery__action_execution_receipt : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_execution_result : ""
+  action_ledger_delivery__action_delivery_attempt ||--o| action_ledger_delivery__action_execution_result : ""
+  action_ledger_delivery__controlled_action ||--o| action_ledger_delivery__action_reconciliation_request : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_reconciliation_event : ""
+  action_ledger_delivery__action_reconciliation_request ||--o{ action_ledger_delivery__action_reconciliation_event : ""
+  action_ledger_delivery__controlled_action ||--o{ action_ledger_delivery__action_verification_handoff : ""
+  action_ledger_delivery__action_execution_result |o--o{ action_ledger_delivery__action_verification_handoff : ""
+  evidence_audit__raw_evidence_reference ||--o{ evidence_audit__evidence_access_audit : ""
+  tenant_location__tenant |o--o{ evidence_audit__evidence_access_audit : ""
+  tenant_location__location |o--o{ evidence_audit__evidence_access_audit : ""
+  evidence_audit__raw_evidence_reference ||--o{ event_ingress_normalization__ingress_lineage : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__ingress_lineage : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__ingress_scope_binding_snapshot : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__ingress_scope_binding_snapshot : ""
+  tenant_location__location |o--o{ event_ingress_normalization__ingress_scope_binding_snapshot : ""
+  event_ingress_normalization__ingress_lineage ||--o| event_ingress_normalization__ingress_dedup_key : ""
+  event_ingress_normalization__ingress_scope_binding_snapshot ||--o{ event_ingress_normalization__ingress_dedup_key : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__ingress_dedup_key : ""
+  tenant_location__location |o--o{ event_ingress_normalization__ingress_dedup_key : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__ingress_scope_resolution : ""
+  event_ingress_normalization__ingress_scope_binding_snapshot |o--o{ event_ingress_normalization__ingress_scope_resolution : ""
+  tenant_location__tenant |o--o{ event_ingress_normalization__ingress_scope_resolution : ""
+  tenant_location__location |o--o{ event_ingress_normalization__ingress_scope_resolution : ""
+  event_ingress_normalization__ingress_mapping_revision |o--o{ event_ingress_normalization__ingress_scope_resolution : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__ingress_quarantine : ""
+  event_ingress_normalization__ingress_scope_resolution ||--o| event_ingress_normalization__ingress_quarantine : ""
+  evidence_audit__raw_evidence_reference ||--o{ event_ingress_normalization__ingress_quarantine : ""
+  event_ingress_normalization__ingress_mapping_revision |o--o{ event_ingress_normalization__ingress_mapping_revision : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__ingress_mapping_revision : ""
+  tenant_location__location |o--o{ event_ingress_normalization__ingress_mapping_revision : ""
+  event_ingress_normalization__ingress_lineage ||--o| event_ingress_normalization__canonical_event_envelope : ""
+  event_ingress_normalization__ingress_scope_resolution ||--o{ event_ingress_normalization__canonical_event_envelope : ""
+  event_ingress_normalization__ingress_mapping_revision ||--o{ event_ingress_normalization__canonical_event_envelope : ""
+  evidence_audit__raw_evidence_reference ||--o{ event_ingress_normalization__canonical_event_envelope : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__canonical_event_envelope : ""
+  tenant_location__location |o--o{ event_ingress_normalization__canonical_event_envelope : ""
+  event_ingress_normalization__canonical_event_envelope ||--o{ event_ingress_normalization__canonical_event_fact : ""
+  event_ingress_normalization__canonical_event_envelope ||--o| event_ingress_normalization__canonical_event_publication_request : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__canonical_event_publication_request : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__canonical_event_publication_request : ""
+  tenant_location__location |o--o{ event_ingress_normalization__canonical_event_publication_request : ""
+  event_ingress_normalization__canonical_event_publication_request ||--o{ event_ingress_normalization__canonical_event_publication_attempt : ""
+  tenant_location__tenant ||--o| event_ingress_normalization__canonical_producer_checkpoint : ""
+  event_ingress_normalization__canonical_event_publication_request ||--o| event_ingress_normalization__canonical_publication_log : ""
+  event_ingress_normalization__canonical_event_envelope ||--o| event_ingress_normalization__canonical_publication_log : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__canonical_publication_log : ""
+  tenant_location__location |o--o{ event_ingress_normalization__canonical_publication_log : ""
+  tenant_location__tenant ||--o{ event_ingress_normalization__canonical_delivery_subscription : ""
+  tenant_location__location |o--o{ event_ingress_normalization__canonical_delivery_subscription : ""
+  event_ingress_normalization__ingress_lineage ||--o{ event_ingress_normalization__publication_fault_fixture : ""
+  provider_adapters__adapter_registry ||--o{ provider_capability_health__provider_connection : ""
+  tenant_location__tenant ||--o{ provider_capability_health__provider_connection : ""
+  tenant_location__location |o--o{ provider_capability_health__provider_connection : ""
+  provider_capability_health__provider_connection |o--o{ provider_capability_health__provider_credential_reference : ""
+  provider_capability_health__provider_connection |o--o{ provider_capability_health__capability_manifest : ""
+  provider_capability_health__capability_manifest ||--o{ provider_capability_health__capability_health_observation : ""
+  provider_capability_health__provider_connection |o--o{ provider_capability_health__capability_health_observation : ""
+  provider_capability_health__capability_manifest ||--o{ provider_capability_health__capability_certification : ""
+  tenant_location__tenant ||--o{ provider_capability_health__capability_certification : ""
+  tenant_location__location |o--o{ provider_capability_health__capability_certification : ""
+  provider_capability_health__capability_manifest |o--o{ provider_capability_health__capability_revocation : ""
+  provider_capability_health__provider_connection |o--o{ provider_capability_health__capability_revocation : ""
+  provider_capability_health__capability_manifest ||--o{ provider_capability_health__reconciliation_capability : ""
+  provider_capability_health__capability_certification |o--o{ provider_capability_health__reconciliation_capability : ""
+  tenant_location__tenant ||--o{ provider_capability_health__reconciliation_capability : ""
+  tenant_location__location |o--o{ provider_capability_health__reconciliation_capability : ""
+  provider_capability_health__provider_connection |o--o{ provider_adapters__adapter_mapping_revision : ""
+  provider_adapters__adapter_mapping_revision |o--o{ provider_adapters__adapter_mapping_revision : ""
+  provider_adapters__adapter_mapping_revision ||--o{ provider_adapters__provider_entity_crosswalk : ""
+  provider_capability_health__provider_connection |o--o{ provider_adapters__provider_entity_crosswalk : ""
+  provider_adapters__adapter_mapping_revision ||--o{ provider_adapters__adapter_read_cursor : ""
+  provider_capability_health__provider_connection |o--o{ provider_adapters__adapter_read_cursor : ""
+  provider_adapters__adapter_mapping_revision ||--o{ provider_adapters__adapter_inbound_verification : ""
+  provider_capability_health__provider_connection |o--o{ provider_adapters__adapter_inbound_verification : ""
+  provider_adapters__adapter_mapping_revision ||--o{ provider_adapters__adapter_source_observation : ""
+  provider_adapters__adapter_read_cursor ||--o{ provider_adapters__adapter_source_observation : ""
+  provider_adapters__adapter_inbound_verification ||--o{ provider_adapters__adapter_source_observation : ""
+  provider_capability_health__provider_connection |o--o{ provider_adapters__adapter_source_observation : ""
+  provider_capability_health__reconciliation_capability ||--o{ provider_capability_health__reconciliation_readback : ""
+  tenant_location__tenant ||--o{ provider_capability_health__reconciliation_readback : ""
+  tenant_location__location |o--o{ provider_capability_health__reconciliation_readback : ""
+  tenant_location__tenant ||--o{ agent_gateway_orchestration__agent_redaction_policy : ""
+  tenant_location__location |o--o{ agent_gateway_orchestration__agent_redaction_policy : ""
+  identity_scope__principal ||--o{ agent_gateway_orchestration__agent_principal : ""
+  tenant_location__location |o--o{ agent_gateway_orchestration__agent_principal : ""
+  agent_gateway_orchestration__agent_principal |o--o{ agent_gateway_orchestration__agent_lane_grant : ""
+  agent_gateway_orchestration__agent_lane_grant |o--o{ agent_gateway_orchestration__agent_contract_grant : ""
+  agent_gateway_orchestration__agent_contract_grant |o--o{ agent_gateway_orchestration__agent_data_scope : ""
+  agent_gateway_orchestration__agent_redaction_policy |o--o{ agent_gateway_orchestration__agent_data_scope : ""
+  agent_gateway_orchestration__agent_principal |o--o{ agent_gateway_orchestration__agent_revocation : ""
+  agent_gateway_orchestration__agent_principal |o--o{ agent_gateway_orchestration__agent_gateway_request : ""
+  agent_gateway_orchestration__agent_gateway_request ||--o{ agent_gateway_orchestration__agent_gateway_attempt : ""
+  agent_gateway_orchestration__agent_principal |o--o{ agent_gateway_orchestration__structured_decision_request : ""
+  agent_gateway_orchestration__structured_decision_request ||--o{ agent_gateway_orchestration__structured_decision_fact : ""
+  agent_gateway_orchestration__structured_decision_request ||--o{ agent_gateway_orchestration__structured_decision_response : ""
+  agent_gateway_orchestration__agent_principal |o--o{ agent_gateway_orchestration__agent_event_subscription : ""
+  agent_gateway_orchestration__agent_event_subscription ||--o{ agent_gateway_orchestration__agent_subscription_delivery : ""
+  agent_gateway_orchestration__agent_gateway_request ||--o{ agent_gateway_orchestration__agent_subscription_delivery : ""
+  agent_gateway_orchestration__agent_gateway_request |o--o{ agent_gateway_orchestration__agent_airoe_trace_outbox : ""
+  agent_gateway_orchestration__structured_decision_request |o--o{ agent_gateway_orchestration__agent_airoe_trace_outbox : ""
+  tenant_location__tenant ||--o{ migration_readiness__source_inventory : ""
+  tenant_location__location |o--o{ migration_readiness__source_inventory : ""
+  identity_scope__principal ||--o{ migration_readiness__source_inventory : ""
+  migration_readiness__source_inventory |o--o{ migration_readiness__source_entity_inventory : ""
+  migration_readiness__source_entity_inventory |o--o{ migration_readiness__field_mapping : ""
+  migration_readiness__field_mapping |o--o{ migration_readiness__mapping_crosswalk_rule : ""
+  migration_readiness__field_mapping |o--o{ migration_readiness__retention_classification : ""
+  migration_readiness__source_entity_inventory |o--o{ migration_readiness__retention_classification : ""
+  migration_readiness__source_entity_inventory |o--o{ migration_readiness__migration_rehearsal_run : ""
+  migration_readiness__source_inventory |o--o{ migration_readiness__migration_rehearsal_run : ""
+  tenant_location__tenant ||--o{ migration_readiness__migration_rehearsal_run : ""
+  tenant_location__location |o--o{ migration_readiness__migration_rehearsal_run : ""
+  identity_scope__principal ||--o{ migration_readiness__migration_rehearsal_run : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_checkpoint : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_recovery_plan : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_checkpoint_event : ""
+  migration_readiness__migration_checkpoint |o--o{ migration_readiness__migration_checkpoint_event : ""
+  migration_readiness__migration_recovery_plan |o--o{ migration_readiness__migration_checkpoint_event : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_gap : ""
+  migration_readiness__migration_checkpoint |o--o{ migration_readiness__migration_gap : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_reconciliation_result : ""
+  migration_readiness__migration_checkpoint |o--o{ migration_readiness__migration_reconciliation_result : ""
+  migration_readiness__source_entity_inventory |o--o{ migration_readiness__migration_readiness_assessment : ""
+  migration_readiness__migration_rehearsal_run |o--o{ migration_readiness__migration_readiness_assessment : ""
+  tenant_location__tenant ||--o| tenant_location__business_profile : ""
+  tenant_location__location ||--o| tenant_location__store_profile : ""
+  identity_scope__principal ||--o| identity_scope__account : ""
+  control__unit2_migration_metadata {
+    text migration_id PK
+  }
+  tenant_location__tenant {
+    uuid tenant_id PK
+  }
+  tenant_location__location {
+    uuid tenant_id PK, FK
+    uuid location_id PK
+  }
+  identity_scope__principal {
+    uuid tenant_id PK, FK
+    uuid principal_id PK
+  }
+  identity_scope__principal_scope {
+    uuid principal_scope_id PK
+    uuid tenant_id FK
+    uuid principal_id FK
+    uuid location_id FK
+  }
+  evidence_audit__audit_head {
+    uuid tenant_id PK, FK
+  }
+  evidence_audit__audit_event {
+    uuid audit_event_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid principal_id FK
+  }
+  action_ledger_delivery__normalized_consequence {
+    uuid normalized_consequence_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  action_ledger_delivery__action_reservation {
+    uuid action_reservation_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    text scope_key FK
+    uuid normalized_consequence_id FK
+    uuid audit_event_id FK
+  }
+  action_ledger_delivery__canonical_event_outbox {
+    uuid canonical_event_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    text scope_key FK
+    uuid action_reservation_id FK
+  }
+  control__unit3_migration_metadata {
+    text migration_id PK
+  }
+  configuration_authority__authority_assignment {
+    uuid authority_assignment_id PK
+    uuid tenant_id FK
+    uuid principal_id FK
+  }
+  configuration_authority__authority_assignment_event {
+    uuid authority_assignment_event_id PK
+    uuid tenant_id FK
+    uuid authority_assignment_id FK
+    uuid actor_principal_id FK
+    uuid actor_assignment_id FK
+  }
+  configuration_authority__configuration_revision {
+    uuid configuration_revision_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    text scope_kind FK
+    uuid scope_location_key FK
+    uuid parent_configuration_revision_id FK
+    uuid created_by_principal_id FK
+    uuid created_by_assignment_id FK
+  }
+  configuration_authority__configuration_state_event {
+    uuid configuration_state_event_id PK
+    uuid tenant_id FK
+    text scope_kind FK
+    uuid scope_location_key FK
+    uuid configuration_revision_id FK
+    uuid actor_principal_id FK
+    uuid actor_assignment_id FK
+  }
+  platform_control__platform_restriction_revision {
+    uuid platform_restriction_revision_id PK
+    uuid tenant_id FK
+    uuid created_by_principal_id FK
+    uuid created_by_assignment_id FK
+  }
+  platform_control__platform_restriction_event {
+    uuid platform_restriction_event_id PK
+    uuid tenant_id FK
+    uuid platform_restriction_revision_id FK
+    uuid actor_principal_id FK
+    uuid actor_assignment_id FK
+  }
+  pre_scope_diagnostic__pre_scope_diagnostic {
+    uuid pre_scope_diagnostic_id PK
+  }
+  policy_action__policy_decision {
+    uuid policy_decision_id PK
+    uuid tenant_id FK
+    text scope_kind FK
+    uuid scope_location_key FK
+    uuid request_principal_id FK
+    uuid configuration_revision_id FK
+    uuid configuration_state_event_id FK
+    uuid authority_assignment_id FK
+  }
+  control__unit4_migration_metadata {
+    text migration_id PK
+  }
+  action_ledger_delivery__controlled_action {
+    uuid action_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid actor_principal_id FK
+  }
+  action_ledger_delivery__action_intent_snapshot {
+    uuid intent_snapshot_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_intent_subject {
+    uuid intent_subject_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_bound_parameter {
+    uuid bound_parameter_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_outcome_plan_snapshot {
+    uuid outcome_plan_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_state_catalog {
+    text state_code PK
+  }
+  action_ledger_delivery__action_state_current {
+    uuid action_state_current_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    text state_code FK
+  }
+  action_ledger_delivery__action_state_transition {
+    uuid transition_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    text from_state FK
+    text to_state FK
+  }
+  action_ledger_delivery__action_execution_recheck {
+    uuid recheck_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_local_simulator_fixture {
+    text capability_profile_code PK
+  }
+  action_ledger_delivery__action_local_simulator_fixture_revocation {
+    uuid fixture_revocation_id PK
+    text capability_profile_code FK
+  }
+  action_ledger_delivery__action_consumer_inbox {
+    uuid inbox_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_delivery_claim {
+    uuid claim_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_delivery_attempt {
+    uuid attempt_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    uuid recheck_id FK
+  }
+  action_ledger_delivery__action_consumer_checkpoint {
+    uuid checkpoint_id PK
+    uuid tenant_id FK
+  }
+  action_ledger_delivery__action_replay_reference {
+    uuid replay_reference_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_execution_receipt {
+    uuid receipt_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    uuid attempt_id FK
+  }
+  action_ledger_delivery__action_execution_result {
+    uuid result_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    uuid attempt_id FK
+  }
+  action_ledger_delivery__action_reconciliation_request {
+    uuid reconciliation_request_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+  }
+  action_ledger_delivery__action_reconciliation_event {
+    uuid reconciliation_event_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    uuid reconciliation_request_id FK
+  }
+  action_ledger_delivery__action_verification_handoff {
+    uuid handoff_id PK
+    uuid tenant_id FK
+    uuid action_id FK
+    uuid evidence_result_id FK
+  }
+  event_ingress_normalization__unit5_migration_metadata {
+    text migration_id PK
+  }
+  evidence_audit__raw_evidence_reference {
+    uuid evidence_reference_id PK
+  }
+  evidence_audit__evidence_access_audit {
+    uuid evidence_access_audit_id PK
+    uuid evidence_reference_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__ingress_lineage {
+    uuid lineage_id PK
+    uuid root_lineage_id FK
+    uuid raw_evidence_reference_id FK
+    uuid capture_idempotency_key UK
+  }
+  event_ingress_normalization__ingress_scope_binding_snapshot {
+    uuid binding_snapshot_id PK
+    uuid lineage_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__ingress_dedup_key {
+    uuid dedup_key_id PK
+    uuid surviving_lineage_id FK, UK
+    uuid binding_snapshot_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__ingress_scope_resolution {
+    uuid resolution_id PK
+    uuid lineage_id FK
+    uuid binding_snapshot_id FK
+    uuid ingress_mapping_revision_id FK
+    uuid idempotency_key UK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__ingress_quarantine {
+    uuid quarantine_id PK
+    uuid lineage_id FK
+    uuid resolution_id FK, UK
+    uuid raw_evidence_reference_id FK
+  }
+  event_ingress_normalization__ingress_mapping_revision {
+    uuid ingress_mapping_revision_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid supersedes_mapping_revision_id FK
+  }
+  event_ingress_normalization__canonical_event_envelope {
+    uuid canonical_event_id PK
+    uuid lineage_id FK, UK
+    uuid resolution_id FK
+    uuid ingress_mapping_revision_id FK
+    uuid raw_evidence_reference_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__canonical_event_fact {
+    uuid canonical_event_fact_id PK
+    uuid canonical_event_id FK
+  }
+  event_ingress_normalization__canonical_event_publication_request {
+    uuid publication_request_id PK
+    uuid canonical_event_id FK, UK
+    uuid lineage_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__canonical_event_publication_attempt {
+    uuid publication_attempt_id PK
+    uuid publication_request_id FK
+  }
+  event_ingress_normalization__canonical_producer_checkpoint {
+    uuid tenant_id PK, FK
+  }
+  event_ingress_normalization__canonical_publication_log {
+    uuid publication_id PK
+    uuid publication_request_id FK, UK
+    uuid canonical_event_id FK, UK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__canonical_delivery_subscription {
+    uuid subscription_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  event_ingress_normalization__publication_fault_fixture {
+    uuid publication_fault_fixture_id PK
+    uuid lineage_id FK
+  }
+  provider_capability_health__unit6_foundation_migration_metadata {
+    text migration_id PK
+  }
+  provider_adapters__adapter_registry {
+    uuid adapter_registry_id PK
+    bytea implementation_digest UK
+  }
+  provider_capability_health__provider_connection {
+    uuid provider_connection_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid adapter_registry_id FK
+  }
+  provider_capability_health__provider_credential_reference {
+    uuid credential_reference_id PK
+    uuid provider_connection_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_capability_health__capability_manifest {
+    uuid capability_manifest_id PK
+    uuid provider_connection_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_capability_health__capability_health_observation {
+    uuid capability_health_observation_id PK
+    uuid provider_connection_id FK
+    uuid capability_manifest_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_capability_health__capability_certification {
+    uuid capability_certification_id PK
+    uuid capability_manifest_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  provider_capability_health__capability_revocation {
+    uuid capability_revocation_id PK
+    uuid provider_connection_id FK
+    uuid capability_manifest_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_capability_health__reconciliation_capability {
+    uuid reconciliation_capability_id PK
+    uuid capability_manifest_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid capability_certification_id FK
+  }
+  provider_adapters__adapter_mapping_revision {
+    uuid adapter_mapping_revision_id PK
+    uuid provider_connection_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+    uuid supersedes_mapping_revision_id FK
+  }
+  provider_adapters__provider_entity_crosswalk {
+    uuid provider_entity_crosswalk_id PK
+    uuid provider_connection_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+    uuid adapter_mapping_revision_id FK
+  }
+  provider_adapters__adapter_read_cursor {
+    uuid adapter_read_cursor_id PK
+    uuid provider_connection_id FK
+    uuid adapter_mapping_revision_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_adapters__adapter_inbound_verification {
+    uuid adapter_inbound_verification_id PK
+    uuid provider_connection_id FK
+    uuid adapter_mapping_revision_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_adapters__adapter_source_observation {
+    uuid adapter_source_observation_id PK
+    uuid provider_connection_id FK
+    uuid adapter_mapping_revision_id FK
+    uuid adapter_read_cursor_id FK
+    uuid adapter_inbound_verification_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  provider_capability_health__reconciliation_readback {
+    uuid reconciliation_readback_id PK
+    uuid reconciliation_capability_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  agent_gateway_orchestration__unit7_migration_metadata {
+    text migration_id PK
+  }
+  agent_gateway_orchestration__agent_redaction_policy {
+    uuid redaction_policy_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  agent_gateway_orchestration__agent_principal {
+    uuid agent_principal_id PK, FK
+    uuid tenant_id FK
+    uuid location_id FK
+  }
+  agent_gateway_orchestration__agent_lane_grant {
+    uuid lane_grant_id PK
+    uuid agent_principal_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  agent_gateway_orchestration__agent_contract_grant {
+    uuid contract_grant_id PK
+    uuid agent_principal_id FK
+    uuid lane_grant_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  agent_gateway_orchestration__agent_data_scope {
+    uuid data_scope_id PK
+    uuid agent_principal_id FK
+    uuid contract_grant_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+    uuid redaction_policy_id FK
+  }
+  agent_gateway_orchestration__agent_revocation {
+    uuid revocation_id PK
+    uuid agent_principal_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  agent_gateway_orchestration__gateway_target_route {
+    uuid route_id PK
+    text route_code UK
+  }
+  agent_gateway_orchestration__agent_gateway_request {
+    uuid gateway_request_id PK
+    uuid agent_principal_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  agent_gateway_orchestration__agent_gateway_attempt {
+    uuid attempt_id PK
+    uuid gateway_request_id FK
+  }
+  agent_gateway_orchestration__structured_decision_request {
+    uuid sdr_id PK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+    uuid csa_principal_id FK
+    uuid vgm_principal_id FK
+  }
+  agent_gateway_orchestration__structured_decision_fact {
+    uuid sdr_fact_id PK
+    uuid sdr_id FK
+  }
+  agent_gateway_orchestration__structured_decision_response {
+    uuid sdr_response_id PK
+    uuid sdr_id FK
+  }
+  agent_gateway_orchestration__agent_event_subscription {
+    uuid subscription_id PK
+    uuid agent_principal_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+    uuid source_subscription_id UK
+  }
+  agent_gateway_orchestration__agent_subscription_delivery {
+    uuid delivery_id PK
+    uuid subscription_id FK
+    uuid gateway_request_id FK
+  }
+  agent_gateway_orchestration__agent_airoe_trace_outbox {
+    uuid trace_outbox_id PK
+    uuid gateway_request_id FK
+    uuid sdr_id FK
+    text trace_idempotency_key UK
+  }
+  migration_readiness__unit8_migration_metadata {
+    text migration_id PK
+  }
+  migration_readiness__source_inventory {
+    uuid source_inventory_id PK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid principal_ref FK
+  }
+  migration_readiness__source_entity_inventory {
+    uuid source_entity_id PK
+    uuid source_inventory_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__field_mapping {
+    uuid field_mapping_id PK
+    uuid source_entity_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__mapping_crosswalk_rule {
+    uuid crosswalk_rule_id PK
+    uuid field_mapping_id FK, UK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__retention_classification {
+    uuid retention_classification_id PK
+    uuid field_mapping_id FK, UK
+    uuid source_entity_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__rehearsal_target_registry {
+    text registry_code PK
+  }
+  migration_readiness__synthetic_rehearsal_target_status {
+    uuid target_response_id PK
+  }
+  migration_readiness__migration_rehearsal_run {
+    uuid run_id PK
+    uuid source_inventory_id FK
+    uuid source_entity_id FK
+    uuid tenant_id FK
+    uuid location_id FK
+    uuid scope_location_key FK
+    uuid principal_ref FK
+  }
+  migration_readiness__migration_checkpoint {
+    uuid checkpoint_id PK
+    uuid run_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__migration_recovery_plan {
+    uuid recovery_plan_id PK
+    uuid run_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__migration_checkpoint_event {
+    uuid event_id PK
+    uuid run_id FK
+    uuid checkpoint_id FK
+    uuid recovery_plan_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__migration_gap {
+    uuid gap_id PK
+    uuid run_id FK
+    uuid checkpoint_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__migration_reconciliation_result {
+    uuid reconciliation_result_id PK
+    uuid run_id FK
+    uuid checkpoint_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  migration_readiness__migration_readiness_assessment {
+    uuid assessment_id PK
+    uuid source_entity_id FK
+    uuid run_id FK
+    uuid tenant_id FK
+    uuid scope_location_key FK
+  }
+  tenant_location__business_profile {
+    uuid tenant_id PK, FK
+  }
+  tenant_location__store_profile {
+    uuid tenant_id PK, FK
+    uuid location_id PK, FK
+    text slug UK
+  }
+  identity_scope__account {
+    uuid account_id PK
+    uuid tenant_id FK
+    uuid principal_id FK
+  }

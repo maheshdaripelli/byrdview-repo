@@ -1,0 +1,1 @@
+-- synthetic U3-G03 fixture; intentionally no executable SQL or DDL

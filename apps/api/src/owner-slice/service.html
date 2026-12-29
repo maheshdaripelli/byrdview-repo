@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Service — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Customer Service</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service" aria-current="page">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note service">Customer Service</p>
+      <h1>Customers</h1>
+      <p class="lede">
+        You own the thread and a refund request. A repeat stays on the same
+        case. Nothing here posts the money or closes the issue.
+      </p>
+      <div id="list" class="stack-cards"></div>
+      <p role="status" id="done"></p>
+      <p role="alert" id="error"></p>
+    </main>
+    <script type="module" src="/service.js"></script>
+  </body>
+</html>

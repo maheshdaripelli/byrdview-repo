@@ -1,0 +1,63 @@
+# Founder demo. Postgres keeps the stores. Key Value only carries live updates.
+# Apply from the Render dashboard after this file is on the GitHub default branch.
+services:
+  - type: web
+    name: byrdview
+    runtime: node
+    plan: "0.5c-512mb"
+    region: oregon
+    branch: main
+    healthCheckPath: /health
+    buildCommand: npm install -g pnpm@10.34.6 && pnpm install --frozen-lockfile --prod=false && node node_modules/typescript/bin/tsc -b apps/api --pretty false
+    startCommand: node apps/api/dist/owner-slice/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "24.21.0"
+      - key: BYRDVIEW_ENV
+        value: production
+      - key: BYRDVIEW_HOST
+        value: 0.0.0.0
+      - key: BYRDVIEW_COOKIE_SECURE
+        value: "1"
+      - key: BYRDVIEW_SESSION_SECRET
+        generateValue: true
+      - key: BYRDVIEW_DATABASE_URL
+        fromDatabase:
+          name: byrdview-db
+          property: connectionString
+      - key: BYRDVIEW_REDIS_URL
+        fromService:
+          name: byrdview-redis
+          type: keyvalue
+          property: connectionString
+      - key: BYRDVIEW_ROUND_ROCK_CODE
+        sync: false
+      - key: BYRDVIEW_CEDAR_PARK_CODE
+        sync: false
+      - key: BYRDVIEW_AGENT_KEY
+        sync: false
+      - key: BYRDVIEW_INGRESS_SECRET
+        sync: false
+      - key: BYRDVIEW_RHOMBUS_WEBHOOK_SECRET
+        sync: false
+      - key: BYRDVIEW_PROVISION_SECRET
+        sync: false
+      - key: BYRDVIEW_AGENT_MODEL
+        value: gpt-4o-mini
+      - key: BYRDVIEW_AGENT_BASE_URL
+        value: https://api.openai.com/v1
+
+  - type: keyvalue
+    name: byrdview-redis
+    region: oregon
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+
+databases:
+  - name: byrdview-db
+    region: oregon
+    plan: "0.1c-256mb"
+    postgresMajorVersion: "17"
+    databaseName: byrdview
+    ipAllowList: []

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U6_M403_PORTS_ACL_V1",
+  "migrations": [
+    {
+      "name": "202610010403_unit6_ports_acl_catalog_assertions.sql",
+      "sha256": "58c31f73e742950175914f5f1d6c17e2565a71fe79c7f282dcf119bac1729eb2"
+    }
+  ]
+}

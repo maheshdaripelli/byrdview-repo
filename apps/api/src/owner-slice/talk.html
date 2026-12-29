@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your report — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body class="customer-app">
+    <header class="app-top">
+      <span class="mark">FreeByrd</span>
+      <span class="app-meta">Your report</span>
+    </header>
+    <main class="visit">
+      <h1 id="title">Conversation</h1>
+      <p class="lede" id="lede">
+        This is your report to the store. No refund is sent from this page, and
+        nothing here is called fixed.
+      </p>
+      <p class="band" id="state" hidden></p>
+      <section class="sheet" id="record" hidden></section>
+      <div class="messages" id="messages"></div>
+      <form class="composer" id="composer">
+        <label>
+          Add a detail
+          <input
+            name="text"
+            type="text"
+            maxlength="500"
+            placeholder="Add a detail"
+            required
+          />
+        </label>
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <p class="fine" id="error" role="alert"></p>
+    </main>
+    <script type="module" src="/talk.js"></script>
+  </body>
+</html>

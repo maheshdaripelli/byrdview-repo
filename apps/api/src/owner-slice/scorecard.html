@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scorecard — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/owner">FreeByrd</a>
+        <span id="store-name">Scorecard</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/owner">Owner</a>
+        <a href="/owner/freebyrd">Virtual GM</a>
+        <a href="/owner/customer-service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <h1>Day 0, 30, 60, 90, and 120</h1>
+      <p class="lede" id="lede">Loading the recorded numbers.</p>
+      <div id="cards"></div>
+    </main>
+    <script type="module" src="/scorecard.js"></script>
+  </body>
+</html>

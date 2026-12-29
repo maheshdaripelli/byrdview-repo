@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body class="customer-app">
+    <header class="app-top">
+      <span class="mark">FreeByrd</span>
+      <span class="app-meta" id="place"></span>
+    </header>
+    <main class="visit">
+      <h1 id="store">Help</h1>
+      <p class="lede" id="intro">
+        First visit is your name and mobile number. The next visit is a door
+        check. The door provider can accept it. The lock does not move.
+      </p>
+      <section class="sheet" id="journey">
+        <h2>What can happen here</h2>
+        <p id="access-line"></p>
+        <p id="help-line"></p>
+        <p id="report-line"></p>
+        <p id="remedy-line"></p>
+        <p id="close-line"></p>
+        <h2>Wash-dry-fold</h2>
+        <div id="wdf"></div>
+      </section>
+      <section class="sheet" id="gate">
+        <h2 id="gate-title">Tell us who you are</h2>
+        <p id="gate-copy">
+          This identifies you at the store. It does not prove the phone is in
+          your hand, and it does not open the door.
+        </p>
+        <form id="register">
+          <label>
+            Name
+            <input
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="80"
+            />
+          </label>
+          <label>
+            Mobile number
+            <input
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              required
+              maxlength="20"
+            />
+          </label>
+          <label>
+            Email
+            <input
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="120"
+              placeholder="Optional. Leaving this blank does not block entry."
+            />
+          </label>
+          <button class="primary" type="submit">Register</button>
+          <p class="fine" id="gate-error" role="alert"></p>
+        </form>
+        <form id="verify" hidden>
+          <p class="test-code" id="test-code"></p>
+          <label>
+            Test code
+            <input
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              required
+              minlength="6"
+              maxlength="6"
+              pattern="[0-9]{6}"
+            />
+          </label>
+          <button class="primary" type="submit">Continue</button>
+          <button class="text-button" id="not-me-verify" type="button">
+            This is not me
+          </button>
+          <p class="fine" id="verify-error" role="alert"></p>
+        </form>
+        <form id="door" hidden>
+          <button class="primary" type="submit">Check me at the door</button>
+          <button class="text-button" id="door-help" type="button">
+            I cannot get in
+          </button>
+          <button class="text-button" id="not-me" type="button">
+            This is not me
+          </button>
+          <p class="fine" id="door-error" role="alert"></p>
+        </form>
+        <p id="safety-public">
+          If you are in immediate danger, call 911 yourself. FreeByrd does not
+          call 911 and does not send anyone.
+        </p>
+      </section>
+      <div id="desk" hidden>
+        <p class="fine" id="who"></p>
+        <section class="sheet answers">
+          <h2>Answers</h2>
+          <p id="hours">Hours load with the store.</p>
+          <p id="guide-price"></p>
+          <p id="guide-amenities"></p>
+          <p id="guide-machine"></p>
+          <button class="text-button" id="ask-hours" type="button">
+            What are the hours?
+          </button>
+          <p id="hours-answer" hidden></p>
+          <p>
+            A refund is not sent from this page. If a card was charged, say so
+            in the report. A person still submits any refund in the laundry
+            portal.
+          </p>
+          <p>The door provider can accept a check. The lock does not move.</p>
+          <p id="safety">
+            If you are in immediate danger, call 911 yourself. FreeByrd does not
+            call 911 and does not send anyone.
+          </p>
+        </section>
+        <section class="sheet" id="open-reports" hidden>
+          <h2>Open reports</h2>
+          <p>
+            Each report stays its own thread. Nothing here is verified. A new
+            report does not close an older one.
+          </p>
+          <div class="open-list" id="open-list"></div>
+          <button class="text-button" id="report-else" type="button">
+            Report something else
+          </button>
+        </section>
+        <form class="sheet" id="report">
+          <label>
+            Machine
+            <select name="machineId" required></select>
+          </label>
+          <fieldset>
+            <legend>What happened</legend>
+            <label class="choice">
+              <input type="radio" name="kind" value="WILL_NOT_START" required />
+              It did not start
+            </label>
+            <label class="choice">
+              <input type="radio" name="kind" value="CARD_NO_START" />
+              My card was charged and it did not start
+            </label>
+            <label class="choice">
+              <input type="radio" name="kind" value="WET_FLOOR" />
+              The floor is wet
+            </label>
+            <label class="choice">
+              <input type="radio" name="kind" value="ACCESS_HELP" />
+              I cannot get in
+            </label>
+          </fieldset>
+          <fieldset id="lookup" hidden>
+            <legend>While you are still here</legend>
+            <p class="fine">
+              A person can look this up later. This does not prove a charge,
+              and no money is sent.
+            </p>
+            <label>
+              About when
+              <input name="when" type="text" maxlength="40" placeholder="Just now" />
+            </label>
+            <label>
+              How you paid
+              <select name="paid">
+                <option value="">Skip this</option>
+                <option>Card</option>
+                <option>Cash</option>
+                <option>Store card</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <label>
+              About how much
+              <input name="amount" type="text" maxlength="24" placeholder="About $5" />
+            </label>
+            <label>
+              Last four digits
+              <input
+                name="last4"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                pattern="[0-9]{4}"
+                placeholder="Optional"
+              />
+            </label>
+          </fieldset>
+          <label>
+            What you saw
+            <textarea
+              name="text"
+              maxlength="500"
+              required
+              placeholder="Washer 2 took the card and never started."
+            ></textarea>
+          </label>
+          <button class="primary" type="submit">Send to the store</button>
+          <button class="text-button" id="not-me-desk" type="button">
+            This is not me
+          </button>
+          <p class="fine" id="error" role="alert"></p>
+        </form>
+      </div>
+    </main>
+    <script type="module" src="/customer.js"></script>
+  </body>
+</html>

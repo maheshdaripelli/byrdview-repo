@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U7_AGENT_GATEWAY_V1",
+  "migrations": [
+    {
+      "name": "202610010501_unit7_agent_principal_grants.sql",
+      "sha256": "6f94ee042e7694d58052ceae945759715d5c8cd8ef3cdef055cd74e45edcaeea"
+    },
+    {
+      "name": "202610010502_unit7_gateway_sdr_subscription.sql",
+      "sha256": "9042d215de0d8cd34e4925fde46d6b63e02fbeb98b36de82494af6179f99cef2"
+    },
+    {
+      "name": "202610010503_unit7_acl_catalog_assertions.sql",
+      "sha256": "8d1a6b77d31a9f4a0512f58b069a1a37b262d55d48fa9c3298368d289c1de922"
+    }
+  ]
+}

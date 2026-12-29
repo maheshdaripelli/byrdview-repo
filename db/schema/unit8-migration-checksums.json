@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U8_MIGRATION_READINESS_V1",
+  "migrations": [
+    {
+      "name": "202610010601_unit8_source_inventory_mapping.sql",
+      "sha256": "d283f9c8b9b3997c24303d567666dec4cde648ba04f2b061a16e8c04b747d036"
+    },
+    {
+      "name": "202610010602_unit8_rehearsal_checkpoint_reconciliation.sql",
+      "sha256": "501c13d11f318f16417980abc53f29836a481752ef8c8109ce9451804faae552"
+    },
+    {
+      "name": "202610010603_unit8_ports_acl_catalog_assertions.sql",
+      "sha256": "6dde6ffe778768d46fcb7b5d65e64bc730de550c43ead9b716f7ae3c82606ccd"
+    }
+  ]
+}

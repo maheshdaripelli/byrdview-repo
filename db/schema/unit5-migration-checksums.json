@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "stage": "U5_INGRESS_CANONICAL_V1",
+  "executableOrder": [
+    "202610010301",
+    "202610010401",
+    "202610010402",
+    "202610010302",
+    "202610010303",
+    "202610010304"
+  ],
+  "roleFixture": {
+    "name": "tests/fixtures/unit5/u5_u6_role_bootstrap.sql",
+    "sha256": "6511708542e6801e821cd709fc7c7bc555747997054fdd1ab70ac540025a7f03"
+  },
+  "migrations": [
+    {
+      "name": "202610010301_unit5_ingress_evidence_foundation.sql",
+      "sha256": "bb5146adc3b869faac91bab80d7dddb053a39edd8ad56607de9af5bcbcde2182"
+    },
+    {
+      "name": "202610010302_unit5_scope_dedup_and_quarantine.sql",
+      "sha256": "8f986533a61b6ff749e81a2b6c0ba7cec787e30c6ae77258c31cd469203f7670"
+    },
+    {
+      "name": "202610010303_unit5_canonical_event_ports.sql",
+      "sha256": "fb9f89e229b3de38bb362b163fc2610fb25437977d94fb86fa544bd6577ea567"
+    },
+    {
+      "name": "202610010304_unit5_acl_rls_catalog_assertions.sql",
+      "sha256": "c7fe6873a758ccf7f1c2974f2e8534a5e1b3f648a98e1c21eb63224b4c6cc25f"
+    }
+  ]
+}

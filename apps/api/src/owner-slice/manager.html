@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual manager — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Virtual manager</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/">Owner</a>
+        <a href="/manager" aria-current="page">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note vgm">Virtual GM</p>
+      <nav class="job-links" aria-label="Floor">
+        <a href="/camera">Camera</a>
+        <a href="/access">Doors and wash-dry-fold</a>
+      </nav>
+      <section class="status talk" id="picture">
+        <div class="kicker">Virtual manager</div>
+        <h1>The open work, unverified.</h1>
+        <p>
+          You see the operational picture. The mock providers are the sources.
+          This desk proposes from those results. You do not post a refund,
+          unlock a door, or mark a machine repaired.
+        </p>
+      </section>
+      <ul class="facts" id="facts"></ul>
+      <div id="list" class="stack-cards"></div>
+      <p role="status" id="done"></p>
+      <p role="alert" id="error"></p>
+    </main>
+    <script type="module" src="/manager.js"></script>
+  </body>
+</html>

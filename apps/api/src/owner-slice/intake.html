@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practice — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Practice</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <div>
+        <h1>Rehearse an alert</h1>
+        <p class="lede">
+          This practice desk is closed. An alert sent from here does not enter
+          Event intake. Camera events come from the real camera over its webhook.
+        </p>
+      </div>
+      <form class="stack card" id="form">
+        <label class="field"
+          >What happened
+          <select name="scenario" id="scenario"></select>
+        </label>
+        <label class="field" id="machine-wrap"
+          >Machine
+          <select name="machine" id="machine"></select>
+        </label>
+        <label class="field" id="subject-wrap" hidden
+          >Subject
+          <input name="subject" id="subject" type="text" maxlength="80" />
+        </label>
+        <button class="primary" type="submit">Send alert</button>
+        <p role="alert" id="error"></p>
+      </form>
+      <article class="card" id="result" hidden></article>
+    </main>
+    <script type="module" src="/intake.js"></script>
+  </body>
+</html>

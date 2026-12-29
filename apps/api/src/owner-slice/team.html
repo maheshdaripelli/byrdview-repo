@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">People</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/stores">Stores</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <section id="people"></section>
+      <h1>Add a person to this store.</h1>
+      <p class="lede">
+        Only the operator can do this. The person can sign in to this store and
+        open only the desks you choose. No email is sent. The password is shown
+        once on this page. A note they write stays a note. It does not verify a
+        repair, a refund, or a door.
+      </p>
+      <form class="card stack" id="form">
+        <label class="field"
+          >Name<input name="name" required minlength="2" maxlength="80"
+        /></label>
+        <label class="field"
+          >Email<input
+            name="email"
+            type="email"
+            autocomplete="off"
+            required
+            maxlength="254"
+        /></label>
+        <fieldset>
+          <legend>Desks</legend>
+          <label class="choice">
+            <input type="checkbox" name="desk" value="OWNER" />
+            Owner
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="desk" value="MANAGER" />
+            Virtual GM
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="desk" value="SERVICE" />
+            Customer Service
+          </label>
+        </fieldset>
+        <button class="primary" type="submit">Register this person</button>
+        <p role="status" id="done"></p>
+        <p role="alert" id="error"></p>
+      </form>
+    </main>
+    <script type="module" src="/team.js"></script>
+  </body>
+</html>

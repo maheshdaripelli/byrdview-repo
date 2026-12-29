@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <main class="sign">
+      <form class="card stack" action="/help" method="get">
+        <div>
+          <p class="kicker">Help</p>
+          <h1>Open your store page.</h1>
+          <p class="lede">
+            Help for a customer is the store page. Register there, read the
+            answers, and file a report. The return code stays on that page.
+            No text is sent, and the door does not open.
+          </p>
+        </div>
+        <label class="field">
+          Store link name
+          <input name="store" required maxlength="80" placeholder="cedar-park" />
+        </label>
+        <button class="primary" type="submit">Open help</button>
+      </form>
+    </main>
+    <script type="module" src="/help.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decisions — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/owner">FreeByrd</a>
+        <span id="store-name">Decisions</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/owner" aria-current="page">Owner</a>
+        <a href="/owner/freebyrd">Virtual GM</a>
+        <a href="/owner/customer-service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <h1>Decisions you can change</h1>
+      <p class="lede" id="lede">
+        These are the current choices. You or Connor can change them on this
+        page. A saved choice does not move a lock, send money, send a text, or
+        certify the store. Dispatch, purchase, disable, and reset stay approval
+        actions. Saving one of them as a lighter class is refused.
+      </p>
+      <form class="card stack" id="form">
+        <label class="field">
+          Backup approver email
+          <input name="backupApprover" type="email" maxlength="254" />
+        </label>
+        <p class="fine">
+          Empty means only the person who opened the account can agree. A
+          named person can agree when that email is their sign-in and they
+          have the Owner desk.
+        </p>
+        <label class="field">
+          Who gets new work first (email)
+          <input name="workGoesTo" type="email" maxlength="254" />
+        </label>
+        <p class="fine">
+          Empty means new work is assigned to you. A person on the People page
+          with the Owner or Virtual GM desk can be named. If they do not accept
+          in time, the work comes back to you. Assigning sends nobody.
+        </p>
+        <label class="choice">
+          <input name="vgmMayRequest" type="checkbox" />
+          When you agree, record a request. The request does not send anyone
+          or verify a repair.
+        </label>
+        <fieldset>
+          <legend>Escalation list</legend>
+          <p class="fine">
+            The Virtual GM may propose a repeated machine fault, a repeat of
+            “cannot get in,” and a safety repeat. Refunds, door release, and
+            sending a vendor stay with a person. Review this list before
+            acting is allowed.
+          </p>
+          <label class="choice">
+            <input name="escalationReviewed" type="checkbox" />
+            I have reviewed this escalation list.
+          </label>
+        </fieldset>
+        <label class="choice">
+          <input name="vgmMayAct" type="checkbox" />
+          Let the Virtual GM act on a new proposal. It records the action you
+          allowed. It does not open a lock, send money, or verify a repair.
+          This stays off until the escalation list is reviewed.
+        </label>
+        <label class="field">
+          Acknowledge within minutes
+          <input name="ackMinutes" type="number" min="1" max="240" required />
+        </label>
+        <label class="field">
+          Fallback within minutes
+          <input name="fallbackMinutes" type="number" min="1" max="1440" required />
+        </label>
+        <p class="fine">
+          These minutes are the store's timer. No text is sent when they pass.
+        </p>
+        <label class="field">
+          Hours-saved formula
+          <textarea name="hoursSavedFormula" maxlength="240" rows="3"></textarea>
+        </label>
+        <p class="fine">
+          Leave this empty until the formula is accepted. The scorecard does
+          not invent a number.
+        </p>
+        <label class="field">
+          Records acknowledgement
+          <textarea name="recordsAcknowledgement" maxlength="500" rows="3" required></textarea>
+        </label>
+        <label class="field">
+          Customer emergency line
+          <textarea name="emergencyScript" maxlength="500" rows="3" required></textarea>
+        </label>
+        <label class="field">
+          Sign-in method
+          <select name="mfaMethod">
+            <option value="off">Password</option>
+            <option value="authenticator">Authenticator, when enrollment is turned on</option>
+          </select>
+        </label>
+        <p class="fine">
+          Choosing authenticator saves the choice. Sign-in still uses the
+          password.
+        </p>
+        <label class="field">
+          Return code
+          <select name="textPreference">
+            <option value="on-page">Show the code on the customer page</option>
+            <option value="text-when-connected">Send the code by text, not on the page</option>
+          </select>
+        </label>
+        <p class="fine">
+          No text provider is connected. With the text choice the code is kept
+          off the customer page and written to the simulated texts on the
+          Integrations page. No text reaches the customer's phone.
+        </p>
+        <button class="primary" type="submit">Save decisions</button>
+        <p role="status" id="saved"></p>
+        <p role="alert" id="error"></p>
+      </form>
+      <form class="card stack" id="diary-form">
+        <h2>Diary</h2>
+        <label class="field">
+          Note
+          <textarea name="diaryText" maxlength="500" rows="3" required></textarea>
+        </label>
+        <button class="primary" type="submit">Save diary note</button>
+        <div id="diary"></div>
+      </form>
+      <section class="card stack" id="drills">
+        <h2>Drills</h2>
+        <p class="fine">
+          A recorded note is not a passed drill.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="/decisions.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in — FreeByrd duty</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <main class="sign">
+      <form class="card stack" id="form">
+        <div>
+          <p class="kicker">FreeByrd</p>
+          <h1>Sign in.</h1>
+          <p class="lede">
+            For the owner or someone who works at the store.
+          </p>
+        </div>
+        <label class="field">
+          Email
+          <input
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            maxlength="254"
+          />
+        </label>
+        <label class="field">
+          Password
+          <input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            minlength="12"
+            maxlength="128"
+          />
+        </label>
+        <button class="primary" type="submit">Sign in</button>
+        <p>New operator? <a href="/register">Register the business</a></p>
+        <p role="alert" id="error"></p>
+      </form>
+    </main>
+    <script type="module" src="/sign.js"></script>
+  </body>
+</html>

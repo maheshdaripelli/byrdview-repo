@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.byrdview/
+coverage/
+*.log
+/test-results/
+/e2e/.auth/
+/playwright-report/
+/blob-report/
+
+# generated TypeScript output
+**/dist/
+**/*.tsbuildinfo

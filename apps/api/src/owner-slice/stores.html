@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stores — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Stores</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/" aria-current="page">Owner</a>
+        <a href="/manager">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Owner</p>
+      <nav class="job-links" aria-label="Owner tools">
+        <a href="/">Now</a>
+        <a href="/team">People</a>
+        <a href="/configure">Policy</a>
+        <a href="/rules">Rules</a>
+        <a href="/connections">Connections</a>
+        <a href="/questions">Questions</a>
+        <a href="/open-work">Open work</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/activity">Activity</a>
+        <a href="/insights">Insights</a>
+      </nav>
+      <h1>Stores</h1>
+      <p class="lede">
+        These are the stores you can open. Each one is not calm. Card readers
+        and the door are not connected. The camera connects through its webhook.
+      </p>
+      <div class="stack-cards" id="list"></div>
+      <h2>Machines at this store</h2>
+      <p class="lede">
+        These names are what the customer sees. The machines are not connected.
+        Adding, changing, holding or retiring a machine changes this record
+        only. No real machine is switched on or off.
+      </p>
+      <p class="fine">
+        Out of service shows the machine as unavailable on the customer page.
+        Retiring removes it from the customer page and keeps its history. Both
+        need a reason.
+      </p>
+      <p role="alert" id="machine-error"></p>
+      <div class="stack-cards" id="machines"></div>
+      <form class="card stack" id="add-machine" hidden>
+        <div class="title">Add a machine</div>
+        <label class="field"
+          >Name the customer sees<input
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            maxlength="80"
+            autocomplete="off"
+        /></label>
+        <label class="field"
+          >Type<select name="kind">
+            <option value="WASHER">Washer</option>
+            <option value="DRYER">Dryer</option>
+          </select></label
+        >
+        <button class="primary" type="submit">Add this machine</button>
+        <p role="status" id="machine-done"></p>
+      </form>
+      <div class="stack-cards" id="retired"></div>
+    </main>
+    <script type="module" src="/stores.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Access — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Access</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/">Owner</a>
+        <a href="/manager" aria-current="page">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Virtual GM</p>
+      <nav class="job-links" aria-label="Floor">
+        <a href="/manager">Open work</a>
+        <a href="/camera">Camera</a>
+      </nav>
+      <h1>Doors and wash-dry-fold</h1>
+      <p class="lede" id="activation"></p>
+      <div id="seams" class="stack-cards"></div>
+      <p role="alert" id="error"></p>
+    </main>
+    <script type="module" src="/access.js"></script>
+  </body>
+</html>

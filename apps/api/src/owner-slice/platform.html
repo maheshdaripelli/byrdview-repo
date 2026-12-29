@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Platform — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/platform">FreeByrd</a>
+        <span id="store-name">Platform</span>
+      </div>
+      <a href="/">Your desk</a>
+      <span class="live simulated"><span class="dot"></span> Simulated</span>
+      <button id="sign-out" type="button" hidden>Leave</button>
+    </header>
+    <main class="column">
+      <form id="key-form" class="card">
+        <p class="role-note">Platform</p>
+        <h1>Type the platform key</h1>
+        <p class="lede">
+          This page is for the people who run FreeByrd. A store sign-in does
+          not open it.
+        </p>
+        <label>
+          Platform key
+          <input name="key" type="password" autocomplete="off" required />
+        </label>
+        <button type="submit">Enter</button>
+        <p id="key-error" class="fine"></p>
+      </form>
+      <div id="desk" hidden>
+        <p class="role-note">Platform</p>
+        <h1>Every business</h1>
+        <p class="lede">
+          This is the view for the people who run FreeByrd. It is not a store
+          desk. Nothing here opens a door, sends money, or activates a
+          location. Each store is not activated.
+        </p>
+        <div class="stack-cards" id="list"></div>
+      </div>
+    </main>
+    <script type="module" src="/platform.js"></script>
+  </body>
+</html>

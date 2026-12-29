@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera — FreeByrd</title>
+    <link rel="stylesheet" href="/assets.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-brand">
+        <a href="/">FreeByrd</a>
+        <span id="store-name">Camera</span>
+      </div>
+      <nav class="bar-nav" aria-label="Role">
+        <a href="/">Owner</a>
+        <a href="/manager" aria-current="page">Virtual GM</a>
+        <a href="/service">Customer Service</a>
+      </nav>
+      <span class="live"><span class="dot"></span> Real camera</span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <main class="column">
+      <p class="role-note">Virtual GM</p>
+      <nav class="job-links" aria-label="Floor">
+        <a href="/manager">Open work</a>
+        <a href="/access">Doors and wash-dry-fold</a>
+      </nav>
+      <div>
+        <h1>Camera</h1>
+        <p class="lede">
+          What Rhombus sent over the signed webhook. Nothing here is verified,
+          and no action runs.
+        </p>
+      </div>
+      <p class="fine" id="real-note">Loading what the camera sent.</p>
+      <div class="actions">
+        <button class="secondary" id="refresh" type="button">Refresh</button>
+      </div>
+      <div class="stack-cards" id="events" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/camera.js"></script>
+  </body>
+</html>
